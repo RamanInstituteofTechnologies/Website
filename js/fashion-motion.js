@@ -4,7 +4,7 @@
   var sec = document.getElementById('fashionMotion');
   if (!sec) return;
   var cv = sec.querySelector('canvas'), ctx = cv.getContext('2d');
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = false; // this showcase is decorative and bounded to one section; phones in battery-saver often report reduced motion, which made it look static
   var SW = 400, SH = 560;
   var N = window.innerWidth < 700 ? 1500 : 2600;
 
@@ -45,7 +45,7 @@
   for (var i = 0; i < N; i++){ bucket.push(i % 6); SX.push(rnd() * 2 * Math.PI); SY.push(.35 + rnd() * .85); PX.push(0); PY.push(0); }
   var COLORS = ['#8DB9F0', '#B6CEF4', '#E9E8F8', '#F5B69E', '#F9CDBB', '#CFC8F5'];
 
-  var w = 0, h = 0, dpr = 1, s = 1, cx = 0, cy = 0, pointer = null, tp = 0, dp = 0, vis = false, raf = 0, active = -1;
+  var tapT = -1e9, tapX = 0, tapY = 0, autoT = 0, w = 0, h = 0, dpr = 1, s = 1, cx = 0, cy = 0, pointer = null, tp = 0, dp = 0, vis = false, raf = 0, active = -1;
   function resize(){
     dpr = Math.min(2, window.devicePixelRatio || 1);
     var r = cv.getBoundingClientRect(); w = r.width; h = r.height;
@@ -66,6 +66,8 @@
     ctx.clearRect(0, 0, w, h); ctx.globalCompositeOperation = 'lighter';
     var ks = seg(dp), k = ks[0], u = ks[1], a = tgt[k], b = tgt[Math.min(2, k + 1)];
     var big = Math.max(w, h) * .62;
+    var tq = (t - tapT) / 1500, aq = (t - autoT) / 1700;
+    if (t - autoT > 6500) autoT = t;
     for (var i = 0; i < N; i++){
       var ax = cx + (a[i][0] - SW / 2) * s, ay = cy + (a[i][1] - SH / 2) * s;
       var x, y;
@@ -76,11 +78,15 @@
         if (u < .5){ var m = ease(u * 2); x = ax + (sx - ax) * m; y = ay + (sy - ay) * m; }
         else { var m2 = ease((u - .5) * 2); x = sx + (bx - sx) * m2; y = sy + (by - sy) * m2; }
       }
-      x += Math.sin(t * .0012 + i) * .8; y += Math.cos(t * .001 + i * 1.3) * .8;
+      x += Math.sin(t * .0012 + i) * 1.6; y += Math.cos(t * .001 + i * 1.3) * 1.6;
+      if (u === 0){
+        if (tq > 0 && tq < 1){ var ang = Math.atan2(y - tapY, x - tapX) + (SX[i] - 3) * .25, amp = Math.sin(tq * Math.PI) * 150 * SY[i]; x += Math.cos(ang) * amp; y += Math.sin(ang) * amp; }
+        if (aq > 0 && aq < 1){ var ang2 = Math.atan2(y - cy, x - cx) + (SX[i] - 3) * .2, amp2 = Math.sin(aq * Math.PI) * 70 * SY[i]; x += Math.cos(ang2) * amp2; y += Math.sin(ang2) * amp2; }
+      }
       if (pointer){ var dx = x - pointer.x, dy = y - pointer.y, d2 = dx * dx + dy * dy; if (d2 < 6400){ var d = Math.sqrt(d2) || 1, f = (80 - d) * .45; x += dx / d * f; y += dy / d * f; } }
       PX[i] = x; PY[i] = y;
     }
-    var size = w < 700 ? 2 : 2.4;
+    var size = w < 700 ? 2.2 : 2.4;
     for (var c = 0; c < 6; c++){ ctx.fillStyle = COLORS[c]; ctx.globalAlpha = .9; for (var j = c; j < N; j += 6) ctx.fillRect(PX[j], PY[j], size, size); }
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     var shown = dp < .25 ? 0 : dp < .75 ? 1 : 2;
@@ -93,9 +99,9 @@
   }
   function kick(){ if (vis && !raf) raf = requestAnimationFrame(loop); }
   resize(); window.addEventListener('resize', function(){ resize(); if (!vis || reduce) draw(0); });
-  if (reduce){ sec.classList.add('fm-static'); resize(); dp = 0; draw(0); sec.querySelectorAll('.fm-step').forEach(function(e){ e.classList.add('on'); }); return; }
   cv.addEventListener('pointermove', function(e){ var r = cv.getBoundingClientRect(); pointer = {x: e.clientX - r.left, y: e.clientY - r.top}; });
   cv.addEventListener('pointerleave', function(){ pointer = null; });
+  cv.addEventListener('pointerdown', function(e){ var r = cv.getBoundingClientRect(); tapX = e.clientX - r.left; tapY = e.clientY - r.top; tapT = performance.now(); });
   new IntersectionObserver(function(en){ vis = en[0].isIntersecting; if (vis) { resize(); kick(); } }, {threshold: 0}).observe(sec);
   window.addEventListener('scroll', kick, {passive: true});
 })();

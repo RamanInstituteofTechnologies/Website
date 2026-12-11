@@ -829,7 +829,7 @@
             <div class="fld"><label>Admissions Badge (top pill on homepage)</label><input type="text" id="sAdmissions" placeholder="e.g. Admissions Open 2027"/></div>
             <div class="fld"><label>Hero Subtext (line under the institute name)</label><textarea id="sHeroSub" placeholder="Supporting text below headline..."></textarea></div>
             <div class="frow">
-              <div class="fld"><label>Stat — Students Enrolled</label><input type="text" id="sStu" placeholder="200+"/></div>
+              <div class="fld"><label>Stat — Students Enrolled</label><input type="text" id="sStu" placeholder="350+"/></div>
               <div class="fld"><label>Stat — Courses Offered</label><input type="text" id="sCrs" placeholder="15+"/></div>
             </div>
             <div class="frow">
@@ -1072,7 +1072,7 @@ function show(id,el){
   if(id==='examquestions') initEqPanel();
   if(id==='questionpapers') window.QP && QP.initPanel();
   if(id==='reports') populateReportStudentOptions();
-  if(id==='enquiries') renderEnq();
+  if(id==='enquiries'){ renderEnq(); loadRemoteEnq(false); }
   if(id==='chatbotq') renderChatbotQ();
   if(id==='news') renderNews();
   if(id==='alumni'){ alumniCardView=false; renderAlumni(); }
@@ -1168,7 +1168,7 @@ function resetThemeDefault(){
 // ══ DASHBOARD ══
 function refreshDash(){
   const stus=DB.arr('students'), alumni=DB.arr('alumni'), news=DB.arr('news');
-  const enqs=DB.arr('enquiries'), atts=DB.arr('attendance');
+  const enqs=allEnqs(), atts=DB.arr('attendance');
   const unread=enqs.filter(e=>!e.read).length;
   document.getElementById('ds-s').textContent=stus.filter(s=>s.approved!==false).length;
   document.getElementById('ds-a').textContent=alumni.length;
@@ -1498,11 +1498,42 @@ function printReport(){
 
 
 // ══ ENQUIRIES ══
-function renderEnq(){ const arr=DB.arr('enquiries').slice().reverse(); const el=document.getElementById('enqList'); if(!arr.length){el.innerHTML='<p style="color:rgba(var(--navy-rgb),0.68);font-size:13px;">No enquiries yet. They appear here when students submit the contact/enroll form.</p>';return;} el.innerHTML=arr.map(e=>`<div class="enq-item" id="enq-${e.id}"><div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;"><div><h4>${e.name} <span class="badge ${e.read?'b-blue':'b-purple'}">${e.read?'Read':'🔔 New'}</span></h4><p>📞 ${e.phone||'—'} &nbsp;·&nbsp; ✉️ ${e.email||'—'}</p><p>📚 <strong>${e.course||'General Enquiry'}</strong></p>${e.message?`<p style="margin-top:6px;font-size:13px;color:rgba(var(--navy-rgb),0.76);background:rgba(var(--navy-rgb),0.03);border-radius:8px;padding:8px 12px;">"${e.message}"</p>`:''}</div><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;"><span style="font-size:11px;color:rgba(var(--navy-rgb),0.65);">${e.date}</span>${!e.read?`<button class="btn-g" onclick="markEnqRead(${e.id})">✓ Mark Read</button>`:''}<button class="btn-d" onclick="delEnq(${e.id})">🗑️</button></div></div></div>`).join(''); }
-function markEnqRead(id){ const arr=DB.arr('enquiries'); const i=arr.findIndex(e=>e.id===id); if(i>=0) arr[i].read=true; DB.set('enquiries',arr); renderEnq(); refreshDash(); }
-function markAllEnqRead(){ const arr=DB.arr('enquiries').map(e=>({...e,read:true})); DB.set('enquiries',arr); renderEnq(); refreshDash(); toast('✅ All marked read'); }
-function delEnq(id){ if(!confirm('Delete enquiry?')) return; DB.set('enquiries',DB.arr('enquiries').filter(e=>e.id!==id)); renderEnq(); refreshDash(); }
-function clearAllEnq(){ if(!confirm('Clear ALL enquiries?')) return; DB.set('enquiries',[]); renderEnq(); refreshDash(); toast('🗑️ Cleared'); }
+/* Enquiries: this browser's own list + every submission stored by Netlify Forms (visible from ANY browser/phone). */
+let _remoteEnq=[], _remoteMsg='';
+function _remoteRead(){ try{ return JSON.parse(localStorage.getItem('rit_enq_read_remote')||'{}'); }catch(e){ return {}; } }
+function _digits(v){ return String(v||'').replace(/\D/g,'').slice(-10); }
+function allEnqs(){
+  const local=DB.arr('enquiries'), rd=_remoteRead(), out=local.slice();
+  _remoteEnq.forEach(r=>{
+    const dup=local.some(l=>String(l.name||'').trim().toLowerCase()===String(r.name||'').trim().toLowerCase() && _digits(l.phone)===_digits(r.phone));
+    if(!dup) out.push(Object.assign({},r,{read:!!rd[r.id], date:r.date?new Date(r.date).toLocaleDateString('en-IN'):'' , _t:r.date?+new Date(r.date):0}));
+  });
+  return out;
+}
+async function loadRemoteEnq(ask){
+  let secret=localStorage.getItem(ADV_SECRET_KEY)||'';
+  if(!secret && ask){ secret=prompt('To show enquiries from ALL devices, enter your Admin Action Secret (the ADMIN_ACTION_SECRET you set in Netlify):')||''; if(secret) localStorage.setItem(ADV_SECRET_KEY,secret); }
+  if(!secret){ _remoteMsg='Showing enquiries from this browser only. Tap "Load all-device enquiries" to include submissions from other phones/browsers.'; renderEnq(); return; }
+  try{
+    const r=await fetch('/.netlify/functions/get-enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret})});
+    const j=await r.json();
+    if(j.notConfigured){ _remoteMsg='All-device enquiries are not set up yet. Add NETLIFY_PAT, NETLIFY_SITE_ID and ADMIN_ACTION_SECRET in Netlify (see NETLIFY-FORMS.md), then redeploy.'; }
+    else if(r.status===401){ localStorage.removeItem(ADV_SECRET_KEY); _remoteMsg='That admin secret was not accepted. Tap the button to try again.'; }
+    else if(j.error){ _remoteMsg=j.error; }
+    else { _remoteEnq=j.enquiries||[]; _remoteMsg=j.note||('Loaded '+_remoteEnq.length+' enquiries from Netlify.'); }
+  }catch(e){ _remoteMsg='Could not reach Netlify functions (this works on the live Netlify site, not on a local file).'; }
+  renderEnq(); refreshDash();
+}
+function renderEnq(){
+  const arr=allEnqs().sort((a,b)=>((b._t||0)-(a._t||0))); const el=document.getElementById('enqList');
+  const bar='<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;"><button class="btn-o" onclick="loadRemoteEnq(true)">☁️ Load all-device enquiries</button><span style="font-size:12px;color:rgba(var(--navy-rgb),0.7);">'+_remoteMsg+'</span></div>';
+  if(!arr.length){ el.innerHTML=bar+'<p style="color:rgba(var(--navy-rgb),0.68);font-size:13px;">No enquiries yet. They appear here when students submit the contact/enroll form.</p>'; return; }
+  el.innerHTML=bar+arr.map(e=>`<div class="enq-item" id="enq-${e.id}"><div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;"><div><h4>${e.name} <span class="badge ${e.read?'b-blue':'b-purple'}">${e.read?'Read':'🔔 New'}</span>${e.source==='netlify'?' <span class="badge b-blue">☁️ Netlify</span>':''}</h4><p>📞 ${e.phone||'—'} &nbsp;·&nbsp; ✉️ ${e.email||'—'}</p><p>📚 <strong>${e.course||'General Enquiry'}</strong></p>${e.message?`<p style="margin-top:6px;font-size:13px;color:rgba(var(--navy-rgb),0.76);background:rgba(var(--navy-rgb),0.03);border-radius:8px;padding:8px 12px;">"${e.message}"</p>`:''}</div><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;"><span style="font-size:11px;color:rgba(var(--navy-rgb),0.65);">${e.date||''}</span>${!e.read?`<button class="btn-g" onclick="markEnqRead('${e.id}')">✓ Mark Read</button>`:''}${e.source==='netlify'?'':`<button class="btn-d" onclick="delEnq('${e.id}')">🗑️</button>`}</div></div></div>`).join('');
+}
+function markEnqRead(id){ id=String(id); if(id.indexOf('nl_')===0){ const rd=_remoteRead(); rd[id]=1; localStorage.setItem('rit_enq_read_remote',JSON.stringify(rd)); } else { const arr=DB.arr('enquiries'); const i=arr.findIndex(e=>String(e.id)===id); if(i>=0) arr[i].read=true; DB.set('enquiries',arr); } renderEnq(); refreshDash(); }
+function markAllEnqRead(){ const arr=DB.arr('enquiries').map(e=>({...e,read:true})); DB.set('enquiries',arr); const rd=_remoteRead(); _remoteEnq.forEach(r=>rd[r.id]=1); localStorage.setItem('rit_enq_read_remote',JSON.stringify(rd)); renderEnq(); refreshDash(); toast('✅ All marked read'); }
+function delEnq(id){ if(!confirm('Delete enquiry?')) return; DB.set('enquiries',DB.arr('enquiries').filter(e=>String(e.id)!==String(id))); renderEnq(); refreshDash(); }
+function clearAllEnq(){ if(!confirm('Clear ALL enquiries stored in this browser? (Submissions kept by Netlify are not deleted.)')) return; DB.set('enquiries',[]); renderEnq(); refreshDash(); toast('🗑️ Cleared'); }
 function renderChatbotQ(){
   const list = DB.arr('chatbotQuestions');
   const el = document.getElementById('chatbotQList');

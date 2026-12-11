@@ -1,6 +1,14 @@
 # Changelog
 
-## v1.6.5 — current
+## v1.7.0 — current
+- Animated 3D (isometric) illustrations for all 15 courses, one per course.
+- Quote of the Day moved into the home hero, above Admissions Open; Admissions badge animated (shine + pulse rings).
+- 350+ students enrolled; new "Free Skill Development Programs" section (Barclays, Lowe's, Samarthanam).
+- Contact page info icons are now coloured and always visible.
+- Fashion Designing showcase always animates (also on phones with reduced-motion) and bursts when tapped.
+- Admin: enquiries from other browsers/phones via Netlify (new function get-enquiries.js); setup in NETLIFY-FORMS.md.
+
+## v1.6.5
 - Home numbers: all five fit on one row on desktop.
 
 ## v1.6.4

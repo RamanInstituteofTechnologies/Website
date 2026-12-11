@@ -384,7 +384,7 @@
     compressImage,
     toast,
     cloud,
-    VERSION: 'v1.6.5'
+    VERSION: 'v1.7.0'
   };
 
   global.DB = DB;

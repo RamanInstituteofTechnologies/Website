@@ -278,6 +278,7 @@
     'From Ankalgi to Bengaluru: RIT students are building real careers.',
     'Networking & Hardware students (A+, CCNA and more) are placed in technical support, hardware and system engineer roles.',
     'Our students work in technical support at Concentrix, Skoda, Gimo Solution and Vibry Technologies.',
+    '350+ students have enrolled at RIT, and we also hosted free skill-development courses with Barclays, Lowe\'s and Samarthanam.',
     '100% Placement Assistance: we never leave our students. We help every student prepare, apply and get interview-ready.',
     'Admissions open 2026. Call or WhatsApp to join the next batch.'
   ];
