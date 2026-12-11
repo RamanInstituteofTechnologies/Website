@@ -1,6 +1,11 @@
 # Changelog
 
-## v1.7.0 — current
+## v1.7.1 — current
+- Home: 350+ enrolled (auto +2 per week), 100+ students placed; removed "100% placement" and "States Represented".
+- Community Impact section rebuilt: Barclays, Lowe's and Samarthanam as three separate cards.
+- Route map: always animates (also with reduced-motion) and the dot now leaves a glowing trail.
+
+## v1.7.0
 - Animated 3D (isometric) illustrations for all 15 courses, one per course.
 - Quote of the Day moved into the home hero, above Admissions Open; Admissions badge animated (shine + pulse rings).
 - 350+ students enrolled; new "Free Skill Development Programs" section (Barclays, Lowe's, Samarthanam).

@@ -4,7 +4,7 @@
   var hosts = document.querySelectorAll('[data-route-map]');
   if (!hosts.length) return;
   var NS = 'http://www.w3.org/2000/svg', W = 800, H = 520;
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = false; // map always animates (also with reduced-motion)
   function el(n, a, p){ var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
   function rng(s){ return function(){ s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }; }
   var ROAD = [[0,455],[230,372],[420,300],[560,248],[650,206],[800,150]];
@@ -77,6 +77,8 @@
     var pin = el('g',{},svg);
     el('circle',{cx:END[0],cy:END[1]-6,r:11,fill:'#E58A62',stroke:'#fff','stroke-width':3},pin);
     el('circle',{cx:END[0],cy:END[1]-6,r:4,fill:'#fff'},pin);
+    var TRAIL = [];
+    for (var ti=0; ti<18; ti++) TRAIL.push(el('circle',{cx:START[0],cy:START[1],r:7,fill:'#3B6FE0',opacity:0},svg));
     var pulse = el('circle',{cx:START[0],cy:START[1],r:10,fill:'#3B6FE0',opacity:.25},svg);
     var dot = el('circle',{cx:START[0],cy:START[1],r:8,fill:'#3B6FE0',stroke:'#fff','stroke-width':3},svg);
 
@@ -96,6 +98,7 @@
       line.setAttribute('stroke-dashoffset', L * (1 - q));
       var pt = line.getPointAtLength(L * q);
       dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y); pulse.setAttribute('cx', pt.x); pulse.setAttribute('cy', pt.y);
+      TRAIL.forEach(function(c,i){ var qq=Math.max(0,q-(i+1)*0.02), tp2=line.getPointAtLength(L*qq); c.setAttribute('cx',tp2.x); c.setAttribute('cy',tp2.y); c.setAttribute('r',Math.max(1.5,7.5-i*0.34)); c.setAttribute('opacity',(q>0.01&&p<1)?(0.55*(1-i/TRAIL.length)):0); });
       pulse.setAttribute('r', 10 + 10 * ((now/700) % 1)); pulse.setAttribute('opacity', .3 * (1 - (now/700) % 1));
       var win = 1 - Math.min(1, Math.max(0, (p - .8) / .2)) * 1;
       var zw = 480 + (W - 480) * (1 - win), zh = zw * H / W;

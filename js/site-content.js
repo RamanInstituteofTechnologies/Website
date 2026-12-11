@@ -59,11 +59,11 @@
 
 
   // ── AUTO-UPDATING HOMEPAGE STATS ──────────────────────────────
-  // Students: 200 on 8 Dec 2026, then +2 every week.
+  // Students: 350 on 11 Dec 2026, then +2 every week.
   // Courses : 15 on 8 Dec 2026, then +2 every 2 years.
   // Years   : calendar years since the institute started (FOUNDED_YEAR).
   // Satisfaction stays whatever is typed in Admin (default 98%).
-  var AUTO = { foundedYear: 2024, base: new Date(2026, 11, 8), students: 200, courses: 15 };
+  var AUTO = { foundedYear: 2024, base: new Date(2026, 11, 11), students: 350, courses: 15 };
   function autoStats() {
     var now = new Date(), base = AUTO.base;
     var weeks = Math.max(0, Math.floor((now - base) / (7 * 24 * 3600 * 1000)));
