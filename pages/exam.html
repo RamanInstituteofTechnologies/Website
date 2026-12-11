@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <link rel="icon" href="/favicon.ico?v=150" sizes="any"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=150"/>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=150"/>
+  <link rel="manifest" href="/site.webmanifest"/>
+  <meta name="theme-color" content="#2B2A66"/>
+  <title>Exam In Progress | Raman Institute</title>
+  <meta name="description" content="Online exam portal for Raman Institute of Technologies students."/>
+
+  <script src="../js/cloud-config.js?v=20261208"></script>
+  <script src="../js/db.js?v=20261208"></script>
+  <script src="../js/theme.js?v=20261208"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap"/>
+  <link rel="stylesheet" href="../css/style.css?v=20261208"/><text y='.9em' font-size='90'>📝</text></svg>"/>
+  <script src="../js/student-auth.js?v=20261208"></script>
+  <script src="../js/exam-data.js?v=20261208"></script>
+  <script src="../js/exam.js?v=20261208"></script>
+  <style>
+    body{background:linear-gradient(135deg,var(--gray-50),var(--white));min-height:100vh;padding:20px 14px 40px;box-sizing:border-box;}
+    .exam-wrap{max-width:800px;margin:0 auto;}
+    .exam-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#fff;border-radius:16px;padding:14px 20px;box-shadow:0 4px 18px rgba(var(--navy-rgb),0.08);margin-bottom:16px;position:sticky;top:8px;z-index:10;}
+    .exam-title{font-family:'Bricolage Grotesque',serif;color:var(--navy);font-size:15px;font-weight:700;}
+    .exam-progress{font-size:12px;color:rgba(var(--navy-rgb),0.74);}
+    .timer{font-weight:800;font-size:16px;padding:6px 14px;border-radius:100px;background:rgba(var(--navy-rgb),0.08);color:var(--navy);}
+    .timer.low{background:rgba(239,68,68,0.15);color:#dc2626;animation:pulse 1s infinite;}
+    .progress-bar{height:6px;background:rgba(var(--navy-rgb),0.08);border-radius:100px;overflow:hidden;margin-bottom:20px;}
+    .progress-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));transition:width 0.3s;}
+    .q-card{background:#fff;border-radius:18px;padding:26px 24px;box-shadow:0 8px 30px rgba(var(--navy-rgb),0.1);margin-bottom:20px;}
+    .q-num{font-size:12px;color:rgba(var(--navy-rgb),0.71);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;}
+    .q-text{font-size:17px;color:var(--navy);font-weight:600;margin-bottom:20px;line-height:1.5;}
+    .opt{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:12px;border:1.5px solid rgba(var(--navy-rgb),0.12);margin-bottom:10px;cursor:pointer;transition:var(--transition);font-size:14px;color:rgba(var(--navy-rgb),0.85);}
+    .opt:hover{border-color:rgba(var(--navy-rgb),0.68);background:rgba(var(--navy-rgb),0.03);}
+    .opt.selected{border-color:var(--navy);background:rgba(var(--navy-rgb),0.08);font-weight:600;}
+    .opt .dot{width:18px;height:18px;border-radius:50%;border:2px solid rgba(var(--navy-rgb),0.3);flex-shrink:0;position:relative;}
+    .opt.selected .dot{border-color:var(--navy);}
+    .opt.selected .dot::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--navy);}
+    .nav-row{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;}
+    .nav-btn{padding:12px 22px;border-radius:12px;border:none;font-weight:700;font-size:14px;cursor:pointer;transition:var(--transition);}
+    .nav-prev{background:rgba(var(--navy-rgb),0.08);color:var(--navy);}
+    .nav-next{background:var(--navy);color:#fff;}
+    .nav-submit{background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;}
+    .nav-btn:disabled{opacity:0.35;cursor:not-allowed;}
+    .qmap{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;}
+    .qmap-item{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;cursor:pointer;background:rgba(var(--navy-rgb),0.06);color:rgba(var(--navy-rgb),0.76);border:1px solid rgba(var(--navy-rgb),0.1);}
+    .qmap-item.answered{background:rgba(34,197,94,0.15);color:#16a34a;border-color:rgba(34,197,94,0.3);}
+    .qmap-item.current{background:var(--navy);color:#fff;}
+    @media(max-width:480px){ .q-card{padding:20px 16px;} .q-text{font-size:15px;} .nav-btn{flex:1;padding:12px 10px;font-size:13px;} }
+    .lock-overlay{position:fixed;inset:0;background:rgba(10,10,20,0.92);backdrop-filter:blur(6px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;}
+    .lock-card{background:#fff;border-radius:20px;padding:40px 32px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.4);}
+    .lock-card .icon{font-size:52px;margin-bottom:14px;}
+    .lock-card h2{font-family:'Bricolage Grotesque',serif;color:var(--navy);font-size:1.3rem;margin-bottom:10px;}
+    .lock-card p{font-size:13.5px;color:rgba(var(--navy-rgb),0.76);line-height:1.7;margin-bottom:20px;}
+    .lock-card button{background:rgba(var(--navy-rgb),0.08);border:1px solid rgba(var(--navy-rgb),0.2);color:var(--navy);padding:11px 20px;border-radius:10px;font-weight:600;font-size:13px;cursor:pointer;}
+  </style>
+</head>
+<body>
+<div class="exam-wrap">
+  <div class="exam-top">
+    <div>
+      <div class="exam-title" id="examTitle">Loading exam…</div>
+      <div class="exam-progress" id="examProgress"></div>
+    </div>
+    <div class="timer" id="timer">--:--</div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  <div class="qmap" id="qmap"></div>
+  <div class="q-card" id="qCard"></div>
+  <div class="nav-row">
+    <button class="nav-btn nav-prev" id="prevBtn" onclick="prevQ()">← Previous</button>
+    <button class="nav-btn nav-next" id="nextBtn" onclick="nextQ()">Next →</button>
+    <button class="nav-btn nav-submit" id="submitBtn" onclick="doSubmit()" style="display:none;">✅ Submit Exam</button>
+  </div>
+</div>
+<div class="lock-overlay" id="lockOverlay" style="display:none;">
+  <div class="lock-card">
+    <div class="icon">🔒</div>
+    <h2>Exam Locked</h2>
+    <p id="lockMsg">You switched away from the exam. To prevent cheating, it's now locked — ask your instructor/admin to unlock it, and you'll resume exactly where you left off, with no lost time.</p>
+    <button onclick="checkUnlockNow()">🔄 Check if unlocked</button>
+  </div>
+</div>
+
+<script>
+(async function () {
+  if (!(window.StudentAuth && StudentAuth.checkSession())) {
+    window.location.href = 'student-login.html';
+    return;
+  }
+  const student = StudentAuth.currentStudent();
+  const params = new URLSearchParams(window.location.search);
+  const courseId = params.get('course');
+  const setId = params.get('set');
+
+  ExamData.seedIfNeeded();
+
+  // Pull this student's real result for this course from the cloud (if
+  // configured) before deciding whether they can start — this catches a
+  // prior submission made from a different device/browser, not just this
+  // one's local cache.
+  document.getElementById('qCard').innerHTML = '<div style="text-align:center;padding:40px;color:rgba(var(--navy-rgb),0.70);">Loading…</div>';
+  await Exam.refreshResultsFromCloud({ roll: student.roll, course_id: courseId });
+
+  // Don't let a finished (or blocked) exam be re-entered or re-started —
+  // most commonly hit by pressing the browser's Back button after
+  // finishing. This is checked per COURSE now (not course+set), since the
+  // set is randomly assigned and never chosen by the student. An admin
+  // can unlock a retake from the Online Exam Results panel.
+  if (!Exam.canAttempt(student.roll, courseId)) {
+    const latest = Exam.findLatestResult(student.roll, courseId);
+    if (latest) {
+      alert(`You've already completed this exam (scored ${latest.percent}%). Redirecting you to your result.`);
+      window.location.replace(`exam-result.html?rid=${latest.id}`);
+    } else {
+      window.location.replace('student-dashboard.html');
+    }
+    return;
+  }
+
+  let attempt = Exam.getAttempt();
+  if (!attempt || attempt.courseId !== courseId || attempt.setId !== setId) {
+    attempt = Exam.startAttempt(courseId, setId);
+  }
+  if (!attempt) {
+    alert('This exam set is not available yet. Please contact your instructor.');
+    window.location.href = 'student-dashboard.html';
+    return;
+  }
+  if (attempt.totalPausedMs === undefined) attempt.totalPausedMs = 0; // older in-progress attempts
+
+  let currentIdx = 0;
+  let isLocked = false;
+
+  function showLockOverlay() {
+    isLocked = true;
+    document.getElementById('lockOverlay').style.display = 'flex';
+  }
+
+  function hideLockOverlay() {
+    isLocked = false;
+    document.getElementById('lockOverlay').style.display = 'none';
+  }
+
+  // If this attempt was locked (tab-switch) before this page even loaded
+  // (e.g. they switched away, closed the tab, and are only now coming
+  // back), show the lock overlay immediately instead of the exam.
+  const existingLock = Exam.getLock(student.roll, courseId);
+  if (existingLock) {
+    showLockOverlay();
+  }
+
+  // If the browser restores this page from its back/forward cache (bfcache)
+  // — e.g. the student pressed Back after submitting — force a full reload
+  // so all the checks above run again against current data, instead of
+  // showing a frozen, possibly-stale snapshot of the exam mid-attempt.
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) window.location.reload();
+  });
+
+  function computeRemainingSec() {
+    return attempt.durationSec - Math.floor((Date.now() - attempt.startedAt - (attempt.totalPausedMs || 0)) / 1000);
+  }
+  let remainingSec = computeRemainingSec();
+
+  document.getElementById('examTitle').textContent = `${ExamData.getCourseName(courseId)} — ${setId.replace('set','Set ')}`;
+
+  // Called when the student switches away from this tab/app mid-exam.
+  function handleVisibilityChange() {
+    if (document.hidden && !isLocked && attempt) {
+      Exam.lockExam(student.roll, courseId);
+      attempt._pendingLockStart = Date.now();
+      Exam.saveAttempt(attempt);
+      showLockOverlay();
+    }
+  }
+  document.addEventListener('visibilitychange', handleVisibilityChange);
+  window.addEventListener('blur', handleVisibilityChange);
+
+  // If this attempt was already locked when the page loaded (e.g. they
+  // switched away, the tab got backgrounded, and only now reloaded), we
+  // don't know exactly when the lock started in THIS page's memory — use
+  // the lock record's own timestamp as the pause start instead.
+  if (existingLock && !attempt._pendingLockStart) {
+    attempt._pendingLockStart = existingLock.lockedAt;
+  }
+
+  // Checks whether an admin has cleared the lock yet. Called by the
+  // overlay's manual button, and polled automatically every few seconds
+  // so the exam resumes on its own the moment it's unlocked.
+  window.checkUnlockNow = function () {
+    const lock = Exam.getLock(student.roll, courseId);
+    if (lock) return; // still locked — nothing to do yet
+    const pausedMs = attempt._pendingLockStart ? (Date.now() - attempt._pendingLockStart) : 0;
+    attempt.totalPausedMs = (attempt.totalPausedMs || 0) + Math.max(0, pausedMs);
+    delete attempt._pendingLockStart;
+    Exam.saveAttempt(attempt);
+    remainingSec = computeRemainingSec();
+    hideLockOverlay();
+    renderQuestion();
+  };
+
+  const lockPoll = setInterval(() => { if (isLocked) window.checkUnlockNow(); }, 4000);
+
+  function renderQMap() {
+    const el = document.getElementById('qmap');
+    el.innerHTML = attempt.questions.map((_, i) => {
+      const answered = attempt.answers[i] !== null;
+      const cur = i === currentIdx;
+      return `<div class="qmap-item ${answered ? 'answered' : ''} ${cur ? 'current' : ''}" onclick="goTo(${i})">${i+1}</div>`;
+    }).join('');
+  }
+
+  function renderQuestion() {
+    const q = attempt.questions[currentIdx];
+    document.getElementById('examProgress').textContent = `Question ${currentIdx+1} of ${attempt.questions.length}`;
+    document.getElementById('progressFill').style.width = `${((currentIdx+1)/attempt.questions.length)*100}%`;
+    document.getElementById('qCard').innerHTML = `
+      <div class="q-num">Question ${currentIdx+1}</div>
+      <div class="q-text">${q.q}</div>
+      ${q.options.map((opt, i) => `
+        <div class="opt ${attempt.answers[currentIdx] === i ? 'selected' : ''}" onclick="selectOpt(${i})">
+          <div class="dot"></div><div>${opt}</div>
+        </div>
+      `).join('')}
+    `;
+    document.getElementById('prevBtn').disabled = currentIdx === 0;
+    const isLast = currentIdx === attempt.questions.length - 1;
+    document.getElementById('nextBtn').style.display = isLast ? 'none' : 'inline-block';
+    document.getElementById('submitBtn').style.display = isLast ? 'inline-block' : 'none';
+    renderQMap();
+  }
+
+  window.selectOpt = function (i) {
+    attempt.answers[currentIdx] = i;
+    Exam.saveAttempt(attempt);
+    renderQuestion();
+  };
+
+  window.goTo = function (i) { currentIdx = i; renderQuestion(); };
+  window.nextQ = function () { if (currentIdx < attempt.questions.length - 1) { currentIdx++; renderQuestion(); } };
+  window.prevQ = function () { if (currentIdx > 0) { currentIdx--; renderQuestion(); } };
+
+  window.doSubmit = async function (auto) {
+    const unanswered = attempt.answers.filter(a => a === null).length;
+    if (!auto && unanswered > 0) {
+      if (!confirm(`You have ${unanswered} unanswered question(s). Submit anyway?`)) return;
+    }
+    clearInterval(timerHandle);
+    clearInterval(lockPoll);
+    document.removeEventListener('visibilitychange', handleVisibilityChange);
+    window.removeEventListener('blur', handleVisibilityChange);
+    window.removeEventListener('beforeunload', warnBeforeUnload);
+    document.getElementById('submitBtn').textContent = 'Submitting…';
+    document.getElementById('submitBtn').disabled = true;
+    const result = await Exam.submitAttempt(student, attempt);
+    window.location.replace(`exam-result.html?rid=${result.id}`);
+  };
+
+  function fmtTime(sec) {
+    const m = Math.floor(sec / 60), s = sec % 60;
+    return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }
+
+  function tick() {
+    if (isLocked) return; // frozen while locked — resumes counting once unlocked
+    remainingSec--;
+    const timerEl = document.getElementById('timer');
+    if (remainingSec <= 0) {
+      timerEl.textContent = '00:00';
+      window.doSubmit(true);
+      return;
+    }
+    timerEl.textContent = fmtTime(remainingSec);
+    timerEl.classList.toggle('low', remainingSec <= 60);
+  }
+
+  const timerHandle = setInterval(tick, 1000);
+  document.getElementById('timer').textContent = fmtTime(remainingSec);
+  renderQuestion();
+
+  function warnBeforeUnload(e) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+  window.addEventListener('beforeunload', warnBeforeUnload);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Non-secret configuration — the app Deployment reads these as
+# environment variables via envFrom. Compare with secret.yaml, which
+# holds the one value (the DB password) that shouldn't sit in plain
+# YAML.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: raman-config
+data:
+  DB_HOST: mysql-service
+  DB_NAME: ritdata
+  DB_USER: root

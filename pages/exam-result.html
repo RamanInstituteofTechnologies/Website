@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <link rel="icon" href="/favicon.ico?v=150" sizes="any"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=150"/>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=150"/>
+  <link rel="manifest" href="/site.webmanifest"/>
+  <meta name="theme-color" content="#2B2A66"/>
+  <title>Exam Result | Raman Institute</title>
+  <meta name="description" content="Online exam result for Raman Institute of Technologies students."/>
+
+  <script src="../js/cloud-config.js?v=20261208"></script>
+  <script src="../js/db.js?v=20261208"></script>
+  <script src="../js/theme.js?v=20261208"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap"/>
+  <link rel="stylesheet" href="../css/style.css?v=20261208"/><text y='.9em' font-size='90'>🏆</text></svg>"/>
+  <script src="../js/student-auth.js?v=20261208"></script>
+  <style>
+    body{background:linear-gradient(135deg,var(--gray-50),var(--white));min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;}
+    .result-card{background:#fff;border-radius:24px;padding:44px 36px;max-width:460px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(var(--navy-rgb),0.14);}
+    .result-emoji{font-size:56px;margin-bottom:12px;}
+    .result-percent{font-family:'Bricolage Grotesque',serif;font-size:3rem;font-weight:800;color:var(--navy);margin-bottom:4px;}
+    .result-sub{color:rgba(var(--navy-rgb),0.74);font-size:14px;margin-bottom:20px;}
+    .result-stats{display:flex;justify-content:center;gap:24px;margin-bottom:24px;}
+    .stat-box{text-align:center;}
+    .stat-box .num{font-size:1.4rem;font-weight:800;color:var(--navy);}
+    .stat-box .lbl{font-size:11px;color:rgba(var(--navy-rgb),0.72);text-transform:uppercase;letter-spacing:0.04em;}
+    .btn-row{display:flex;flex-direction:column;gap:10px;}
+    .btn-grad,.btn-outline{width:100%;padding:13px;border-radius:12px;font-weight:700;font-size:14px;text-align:center;}
+  </style>
+</head>
+<body>
+<div class="result-card" id="resultCard">Loading…</div>
+<script>
+  if (!(window.StudentAuth && StudentAuth.checkSession())) window.location.href = 'student-login.html';
+  const params = new URLSearchParams(window.location.search);
+  const rid = Number(params.get('rid'));
+  const results = DB.arr('examresults');
+  const r = results.find(x => x.id === rid);
+  const card = document.getElementById('resultCard');
+  if (!r) {
+    card.innerHTML = '<p>Result not found.</p><a class="btn-outline" href="student-dashboard.html">← Back to Dashboard</a>';
+  } else {
+    const emoji = r.percent >= 75 ? '🏆' : (r.percent >= 40 ? '👍' : '📘');
+    const msg = r.percent >= 75 ? 'Excellent work!' : (r.percent >= 40 ? 'Good effort — keep practicing!' : 'Keep studying and try again!');
+    card.innerHTML = `
+      <div class="result-emoji">${emoji}</div>
+      <div class="result-percent">${r.percent}%</div>
+      <div class="result-sub">${msg}</div>
+      <div class="result-stats">
+        <div class="stat-box"><div class="num">${r.correct}</div><div class="lbl">Correct</div></div>
+        <div class="stat-box"><div class="num">${r.total - r.correct}</div><div class="lbl">Wrong</div></div>
+        <div class="stat-box"><div class="num">${r.total}</div><div class="lbl">Total</div></div>
+      </div>
+      <p style="font-size:13px;color:rgba(var(--navy-rgb),0.72);margin-bottom:20px;">${r.courseName} — ${r.setId.replace('set','Set ')}</p>
+      <div class="btn-row">
+        <a class="btn-grad" href="student-dashboard.html">📊 Back to Dashboard</a>
+      </div>
+    `;
+  }
+</script>
+</body>
+</html>

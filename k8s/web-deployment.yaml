@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: raman-site
+spec:
+  replicas: 2   # unlike MySQL, this is safe to scale — every replica is identical
+                # and stateless, reading/writing the same shared MySQL database
+  selector:
+    matchLabels:
+      app: raman-site
+  template:
+    metadata:
+      labels:
+        app: raman-site
+    spec:
+      containers:
+        - name: raman-site
+          image: raman-institute-site:latest
+          imagePullPolicy: Never   # image was built straight into the cluster's own
+                                    # Docker daemon (see the practice steps) rather
+                                    # than pulled from a registry
+          ports:
+            - containerPort: 80
+          envFrom:
+            - configMapRef:
+                name: raman-config
+            - secretRef:
+                name: raman-secret
+          readinessProbe:            # is this pod ready to receive traffic?
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:             # is this pod still healthy, or should k8s restart it?
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 15
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: raman-site-service
+spec:
+  type: NodePort
+  selector:
+    app: raman-site
+  ports:
+    - port: 80
+      targetPort: 80

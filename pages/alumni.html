@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Meet the students who learned at Raman Institute of Technologies and now run boutiques, work in IT and build careers. Alumni can register here too."/>
+  <link rel="canonical" href="https://YOUR-DOMAIN-HERE/pages/alumni.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Raman Institute of Technologies"/>
+  <meta property="og:locale" content="en_IN"/>
+  <meta property="og:title" content="Alumni Success Stories | Raman Institute of Technologies"/>
+  <meta property="og:description" content="Meet the students who learned at Raman Institute of Technologies and now run boutiques, work in IT and build careers. Alumni can register here too."/>
+  <meta property="og:url" content="https://YOUR-DOMAIN-HERE/pages/alumni.html"/>
+  <meta property="og:image" content="https://YOUR-DOMAIN-HERE/images/og-image.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Raman Institute of Technologies logo with the courses offered"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Alumni Success Stories | Raman Institute of Technologies"/>
+  <meta name="twitter:description" content="Meet the students who learned at Raman Institute of Technologies and now run boutiques, work in IT and build careers. Alumni can register here too."/>
+  <meta name="twitter:image" content="https://YOUR-DOMAIN-HERE/images/og-image.jpg"/>
+  <link rel="icon" href="/favicon.ico?v=150" sizes="any"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=150"/>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=150"/>
+  <link rel="manifest" href="/site.webmanifest"/>
+  <meta name="theme-color" content="#2B2A66"/>
+  <title>Alumni Success Stories | Raman Institute of Technologies</title>
+  <script src="../js/cloud-config.js?v=20261208"></script>
+  <script src="../js/db.js?v=20261208"></script>
+  <script src="../js/site-content.js?v=20261208"></script>
+  <script src="../js/theme.js?v=20261208"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap"/>
+  <link rel="stylesheet" href="../css/style.css?v=20261208"/>
+  <style>
+    .alumni-hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;margin-bottom:4rem;}
+    .ahi-card{background:#ffffff;border:1px solid rgba(var(--navy-rgb),0.08);border-radius:18px;padding:28px;text-align:center;box-shadow:var(--shadow-sm);}
+    .ahi-card .big{font-family:'Bricolage Grotesque',serif;font-size:2.5rem;font-weight:900;color:var(--purple);line-height:1;}
+    .ahi-card .small{font-size:12px;color:rgba(var(--navy-rgb),0.72);text-transform:uppercase;letter-spacing:0.08em;margin-top:6px;}
+    .story-card{background:var(--white);border-radius:20px;padding:32px;box-shadow:0 4px 24px rgba(var(--navy-rgb),0.1);border:1px solid var(--gray-200);display:flex;gap:24px;align-items:flex-start;}
+    .story-card:hover{box-shadow:0 12px 40px rgba(var(--navy-rgb),0.15);transform:translateY(-3px);transition:all 0.3s;}
+    .story-avatar{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;font-family:'Bricolage Grotesque',serif;color:var(--white);flex-shrink:0;}
+    .story-body h3{font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:3px;}
+    .story-body .role{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:3px;}
+    .story-body .company{font-size:12px;color:var(--gray-500);margin-bottom:12px;}
+    .story-body blockquote{font-size:13.5px;color:var(--gray-700);line-height:1.7;font-style:italic;padding-left:14px;border-left:3px solid var(--navy);}
+    .story-body .year-badge{display:inline-block;margin-top:12px;font-size:11px;font-weight:700;padding:3px 12px;border-radius:100px;background:var(--gray-100);color:var(--gray-500);letter-spacing:0.06em;}
+    .register-form{background:linear-gradient(135deg,var(--gray-50),var(--white));border:1px solid rgba(var(--navy-rgb),0.08);border-radius:24px;padding:48px;text-align:center;}
+    .register-form h2{color:var(--navy);font-size:1.8rem;margin-bottom:0.5rem;}
+    .register-form p{color:rgba(var(--navy-rgb),0.76);font-size:14px;margin-bottom:2rem;}
+    .reg-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left;margin-bottom:24px;}
+    .reg-input{width:100%;padding:12px 16px;border-radius:10px;border:1.5px solid rgba(var(--navy-rgb),0.15);background:#ffffff;color:var(--navy);font-family:'Outfit',sans-serif;font-size:14px;outline:none;transition:all 0.3s;}
+    .reg-input::placeholder{color:rgba(var(--navy-rgb),0.68);}
+    .reg-input:focus{border-color:rgba(var(--navy-rgb),0.76);background:rgba(var(--navy-rgb),0.06);}
+    @media(max-width:600px){.reg-grid{grid-template-columns:1fr;}.story-card{flex-direction:column;}}
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <img src="../logo.png" alt="Raman Institute Logo" style="width:60px;height:60px;object-fit:contain;flex-shrink:0;"/>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="alumni.html" class="active">Alumni</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-enroll">Enroll Now</a></li>
+      <li class="nav-social">
+        <a href="https://www.instagram.com/raman_institute_oftechnologies/" target="_blank" rel="noopener" title="Instagram" class="nav-soc-ic"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#E1306C" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#E1306C" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#E1306C"/></svg></a>
+        <a href="https://www.youtube.com/@RITAnkalagi" target="_blank" rel="noopener" title="YouTube" class="nav-soc-ic"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg></a><a href="https://www.linkedin.com/search/results/companies/?keywords=Raman%20Institute%20of%20Technologies%20Ankalgi" target="_blank" rel="noopener" title="LinkedIn" class="nav-soc-ic"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7 10h2.4v7H7zM8.2 6.8a1.4 1.4 0 110 2.8 1.4 1.4 0 010-2.8zM11 10h2.3v1c.4-.7 1.2-1.2 2.3-1.2 2.2 0 2.7 1.4 2.7 3.3V17h-2.4v-3.5c0-.9 0-1.9-1.2-1.9s-1.3.9-1.3 1.8V17H11z"/></svg></a><a href="https://www.google.com/maps/search/?api=1&amp;query=499+Gokak+Belagavi+Main+Road+Ankalgi+Karnataka+591101" target="_blank" rel="noopener" title="Location" class="nav-soc-ic"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><path fill="#EA4335" d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg></a>
+      </li>
+      <li><a href="student-login.html" style="background:rgba(var(--gold-rgb),0.18);border:1px solid rgba(var(--gold-rgb),0.45);color:var(--navy);padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;white-space:nowrap;"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Student Login</a></li>
+      <li><a href="admin-login.html" style="background:rgba(var(--navy-rgb),0.15);border:1px solid rgba(var(--navy-rgb),0.35);color:var(--navy);padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;white-space:nowrap;"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Admin</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mobile-menu">
+    <a href="../index.html"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M3 11l9-8 9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg>Home</a><a href="courses.html"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Courses</a>
+    <a href="gallery.html"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Gallery</a>
+    <a href="alumni.html"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Alumni</a><a href="contact.html"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg>Contact</a>
+    <a href="contact.html" style="background:rgba(var(--gold-rgb),0.16);border:1px solid rgba(var(--gold-rgb),0.4);border-bottom:none !important;border-radius:8px;padding:12px 14px;margin-top:8px;color:var(--navy);font-weight:700;"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>Enroll Now</a>
+    <a href="https://www.instagram.com/raman_institute_oftechnologies/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#E1306C" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#E1306C" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#E1306C"/></svg>Instagram</a>
+    <a href="https://www.youtube.com/@RITAnkalagi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>YouTube</a><a href="https://www.linkedin.com/search/results/companies/?keywords=Raman%20Institute%20of%20Technologies%20Ankalgi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7 10h2.4v7H7zM8.2 6.8a1.4 1.4 0 110 2.8 1.4 1.4 0 010-2.8zM11 10h2.3v1c.4-.7 1.2-1.2 2.3-1.2 2.2 0 2.7 1.4 2.7 3.3V17h-2.4v-3.5c0-.9 0-1.9-1.2-1.9s-1.3.9-1.3 1.8V17H11z"/></svg>LinkedIn</a><a href="https://www.google.com/maps/search/?api=1&amp;query=499+Gokak+Belagavi+Main+Road+Ankalgi+Karnataka+591101" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><path fill="#EA4335" d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>Location</a>
+    <a href="student-login.html" style="background:rgba(var(--gold-rgb),0.16);border:1px solid rgba(var(--gold-rgb),0.4);border-bottom:none !important;border-radius:8px;padding:12px 14px;margin-top:8px;color:var(--navy);font-weight:700;"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Student Login</a>
+    <a href="admin-login.html" style="background:rgba(var(--gold-rgb),0.16);border:1px solid rgba(var(--gold-rgb),0.4);border-bottom:none !important;border-radius:8px;padding:12px 14px;margin-top:8px;color:var(--navy);font-weight:700;"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Admin Login</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>Our <span class="highlight">Alumni</span></h1>
+    <p>Proud graduates making a difference across industries</p>
+  </div>
+</div>
+
+<!-- ALUMNI STATS -->
+<section style="background:var(--gray-50);padding:70px 0;">
+  <div class="container">
+    <div class="alumni-hero-stats">
+      <div class="ahi-card fade-up">
+        <div class="big" data-count="200" data-suffix="+">200+</div>
+        <div class="small">Total Alumni</div>
+      </div>
+      <div class="ahi-card fade-up fade-up-d1">
+        <div class="big" data-count="2" data-suffix="+">2+</div>
+        <div class="small">Years of Batches</div>
+      </div>
+      <div class="ahi-card fade-up fade-up-d2">
+        <div class="big" data-count="90" data-suffix="%">90%</div>
+        <div class="small">Placed / Self-Employed</div>
+      </div>
+      <div class="ahi-card fade-up fade-up-d3">
+        <div class="big" data-count="5" data-suffix="+">5+</div>
+        <div class="small">States Represented</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR STUDENTS -->
+<section class="glass-section" style="padding:90px 0;">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label fade-up">Our Students</span>
+      <h2 class="section-title fade-up fade-up-d1">Meet the <span>RIT Family</span></h2>
+      <p class="section-desc fade-up fade-up-d2">Students from Gokak, Belagavi and nearby villages learning Fashion Design, Computer Basics and DevOps at RIT, Ankalgi.</p>
+    </div>
+    <div id="studentsWall" data-base="../"></div>
+  </div>
+</section>
+<script src="../js/students.js?v=20261208" defer></script>
+
+<!-- SUCCESS STORIES -->
+<section style="background:var(--gray-50);padding:90px 0;">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label fade-up">Success Stories</span>
+      <h2 class="section-title fade-up fade-up-d1">What Our <span>Alumni Say</span></h2>
+      <p class="section-desc fade-up fade-up-d2">Real stories from real students who built their careers with us.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;" id="storiesGrid">
+
+      <div class="story-card fade-up">
+        <div class="story-avatar" style="background:linear-gradient(135deg,#ec4899,#f9a8d4);">S</div>
+        <div class="story-body">
+          <h3>Shobha Hiremath</h3>
+          <div class="role">Fashion Designer</div>
+          <div class="company"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Own Boutique, Local Market</div>
+          <blockquote>The Fashion Designing course changed my life completely. I learned everything from pattern making to running a boutique. Today I have my own tailoring shop with 5 staff members!</blockquote>
+          <span class="year-badge"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Batch 2024 · Fashion Designing</span>
+        </div>
+      </div>
+
+      <div class="story-card fade-up fade-up-d1">
+        <div class="story-avatar" style="background:linear-gradient(135deg,var(--gold),var(--white));">M</div>
+        <div class="story-body">
+          <h3>Mallikarjun Kulkarni</h3>
+          <div class="role">Network Engineer</div>
+          <div class="company"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>IT Company, Bengaluru</div>
+          <blockquote>I joined the networking course with zero experience. After completing Advanced Networking + Hardware, I got placed in an IT company within 2 months of graduation!</blockquote>
+          <span class="year-badge"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Batch 2025 · Advanced Networking</span>
+        </div>
+      </div>
+
+      <div class="story-card fade-up">
+        <div class="story-avatar" style="background:linear-gradient(135deg,#f97316,#fdba74);">I</div>
+        <div class="story-body">
+          <h3>Imran Nadaf</h3>
+          <div class="role">DevOps Engineer</div>
+          <div class="company"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Software Startup, Bengaluru</div>
+          <blockquote>The DevOps course here is very practical. We actually worked with Docker, Jenkins and AWS. I landed a job as a junior DevOps engineer right after completing the course!</blockquote>
+          <span class="year-badge"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Batch 2025 · DevOps & Cloud</span>
+        </div>
+      </div>
+
+      <div class="story-card fade-up fade-up-d1">
+        <div class="story-avatar" style="background:linear-gradient(135deg,#22c55e,#86efac);">R</div>
+        <div class="story-body">
+          <h3>Rekha Deshpande</h3>
+          <div class="role">Computer Operator</div>
+          <div class="company"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Government Office, Gokak Taluk</div>
+          <blockquote>I was a 10th pass student with no skills. The computer basics and Tally course helped me get a government office job. Thank you Raman Institute for shaping my career!</blockquote>
+          <span class="year-badge"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Batch 2024 · Computer + Tally</span>
+        </div>
+      </div>
+
+      <div class="story-card fade-up">
+        <div class="story-avatar" style="background:linear-gradient(135deg,var(--navy),var(--white));">A</div>
+        <div class="story-body">
+          <h3>Ayesha Shaikh</h3>
+          <div class="role">Fashion Entrepreneur</div>
+          <div class="company"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Online Boutique (Instagram)</div>
+          <blockquote>The advanced fashion course taught me design and business both. Now I run a successful online boutique on Instagram with customers from all over India!</blockquote>
+          <span class="year-badge"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Batch 2026 · Fashion Designing Advanced</span>
+        </div>
+      </div>
+
+      <div class="story-card fade-up fade-up-d1">
+        <div class="story-avatar" style="background:linear-gradient(135deg,var(--gray-700),#f9a8d4);">S</div>
+        <div class="story-body">
+          <h3>Siddappa Biradar</h3>
+          <div class="role">Hardware Technician</div>
+          <div class="company"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Computer Repair Shop, Ankalgi</div>
+          <blockquote>After learning hardware and networking here, I opened my own computer repair shop. The practical training was excellent — I can fix almost anything now!</blockquote>
+          <span class="year-badge"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Batch 2025 · Hardware & Networking</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ALUMNI CARDS GRID -->
+<section style="background:var(--white);padding:90px 0;">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label fade-up">Our Network</span>
+      <h2 class="section-title fade-up fade-up-d1">Notable <span>Alumni</span></h2>
+    </div>
+    <div class="alumni-grid">
+
+      <div class="alumni-card fade-up">
+        <div class="alumni-avatar" style="background:linear-gradient(135deg,#ec4899,#f9a8d4);">K</div>
+        <div class="alumni-name">Kavita Kattimani</div>
+        <div class="alumni-course">Fashion Designing</div>
+        <div class="alumni-job"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M16 3l4 4-3.5 3.5L15 9v11a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1V9l-1.5 1.5L4 7l4-4 3 2h2l3-2z"/></svg>Boutique Owner · Belagavi</div>
+        <div class="alumni-quote">"Best investment of my life. Highly recommend!"</div>
+        <div class="alumni-year">Batch 2024</div>
+      </div>
+
+      <div class="alumni-card fade-up fade-up-d1">
+        <div class="alumni-avatar" style="background:linear-gradient(135deg,var(--gold),var(--white));">M</div>
+        <div class="alumni-name">Rizwan Sayyed</div>
+        <div class="alumni-course">Advanced Networking</div>
+        <div class="alumni-job"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Network Admin · IT Company, Hubballi</div>
+        <div class="alumni-quote">"Practical labs made learning so effective."</div>
+        <div class="alumni-year">Batch 2026</div>
+      </div>
+
+      <div class="alumni-card fade-up fade-up-d2">
+        <div class="alumni-avatar" style="background:linear-gradient(135deg,#f97316,#fdba74);">D</div>
+        <div class="alumni-name">Deepa Salimath</div>
+        <div class="alumni-course">DevOps</div>
+        <div class="alumni-job"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Junior DevOps Eng · Startup, Bengaluru</div>
+        <div class="alumni-quote">"Docker and CI/CD concepts were taught brilliantly."</div>
+        <div class="alumni-year">Batch 2024</div>
+      </div>
+
+      <div class="alumni-card fade-up">
+        <div class="alumni-avatar" style="background:linear-gradient(135deg,#22c55e,#86efac);">R</div>
+        <div class="alumni-name">Ravi Badiger</div>
+        <div class="alumni-course">Computer + Tally</div>
+        <div class="alumni-job"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M2 18h20"/></svg>Accountant · Local Business</div>
+        <div class="alumni-quote">"Tally course helped me double my income."</div>
+        <div class="alumni-year">Batch 2024</div>
+      </div>
+
+      <div class="alumni-card fade-up fade-up-d1">
+        <div class="alumni-avatar" style="background:linear-gradient(135deg,var(--navy),var(--white));">A</div>
+        <div class="alumni-name">Anita Mathapti</div>
+        <div class="alumni-course">Tuition (10th Std)</div>
+        <div class="alumni-job"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Scored 89% in Board Exams</div>
+        <div class="alumni-quote">"Teachers here are so supportive and patient."</div>
+        <div class="alumni-year">Batch 2025</div>
+      </div>
+
+      <div class="alumni-card fade-up fade-up-d2">
+        <div class="alumni-avatar" style="background:linear-gradient(135deg,var(--gray-700),#f9a8d4);">H</div>
+        <div class="alumni-name">Yusuf Attar</div>
+        <div class="alumni-course">Hardware & Networking</div>
+        <div class="alumni-job"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L2.6 18.4l3 3 6.7-6.7a4 4 0 0 0 5.4-5.4l-2.8 2.8-2.2-2.2z"/></svg>Hardware Technician · Self-Employed</div>
+        <div class="alumni-quote">"The hands-on hardware training is unmatched!"</div>
+        <div class="alumni-year">Batch 2026</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER AS ALUMNI -->
+<section style="background:var(--gray-50);padding:90px 0;">
+  <div class="container" style="max-width:700px;">
+    <div class="register-form fade-up">
+      <div style="font-size:48px;margin-bottom:1rem;"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;display:inline-block;flex-shrink:0;"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></div>
+      <h2>Join Our Alumni Network</h2>
+      <p>Are you a former student? Register to stay connected, attend reunions and mentor current students.</p>
+      <div class="reg-grid">
+        <input class="reg-input" type="text" placeholder="Your Full Name" id="aName"/>
+        <input class="reg-input" type="text" placeholder="Roll No. / Student ID"/>
+        <input class="reg-input" type="email" placeholder="Email Address"/>
+        <input class="reg-input" type="tel" placeholder="WhatsApp Number"/>
+        <select class="reg-input">
+          <option value="">Course Completed</option>
+          <option>Fashion Designing</option>
+          <option>Computer Basics</option>
+          <option>Advanced Computer</option>
+          <option>Basic Networking</option>
+          <option>Advanced Networking</option>
+          <option>Hardware</option>
+          <option>DevOps</option>
+          <option>Tuition</option>
+        </select>
+        <input class="reg-input" type="text" placeholder="Passing Year (e.g. 2023)"/>
+        <input class="reg-input" type="text" placeholder="Current Profession" style="grid-column:span 2;"/>
+        <input class="reg-input" type="text" placeholder="City / Location" style="grid-column:span 2;"/>
+      </div>
+      <button class="btn-grad" onclick="registerAlumni()" style="width:100%;border:none;cursor:pointer;font-family:'Outfit',sans-serif;"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Register as Alumni</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" aria-label="Raman Institute of Technologies home"><img src="../logo.png" alt="Logo" style="width:62px;height:62px;object-fit:contain;"/></a>
+        <div style="margin-top:10px;"><div style="font-family:'Bricolage Grotesque',serif;color:var(--navy);font-size:15px;font-weight:700;">Raman Institute of Technologies</div></div>
+        <p data-sc="footerDesc" style="font-size:13.5px;color:rgba(var(--navy-rgb),0.76);line-height:1.8;max-width:280px;margin-top:10px;">Fashion · Computer · Networking · DevOps · Tuition 1–10</p>
+        <div style="margin-top:14px;font-size:12px;color:rgba(var(--navy-rgb),0.74);line-height:1.9;">
+          <div data-sc="footerAddress"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>499, Gokak Belagavi Main Road, Opposite Government Hospital, Ankalgi, Karnataka 591101</div>
+          <div style="margin-top:4px;"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+917090335000" data-sc-tel="phone1" style="color:rgba(var(--navy-rgb),0.7);">70903 35000</a> &nbsp;|&nbsp; <a href="tel:+917204109887" data-sc-tel="phone2" style="color:rgba(var(--navy-rgb),0.7);">72041 09887</a></div>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Courses</h4><a href="courses.html">Fashion Designing</a><a href="courses.html">Computer</a><a href="courses.html">Networking</a><a href="courses.html">DevOps</a></div>
+      <div class="footer-col"><h4>Tuition</h4><a href="courses.html">Class 1–4</a><a href="courses.html">Class 5–7</a><a href="courses.html">Class 8–10</a></div>
+      <div class="footer-col"><h4>Links</h4><a href="../index.html">Home</a><a href="gallery.html">Gallery</a><a href="alumni.html">Alumni</a><a href="contact.html">Contact</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span class="js-year">2026</span> Raman Institute of Technologies. All rights reserved. &nbsp;·&nbsp; <a href="privacy-policy.html" style="color:rgba(var(--navy-rgb),0.72);">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms-conditions.html" style="color:rgba(var(--navy-rgb),0.72);">Terms &amp; Conditions</a> &nbsp;·&nbsp; <span class="app-version" style="opacity:0.6;">v1.4.0</span></p>
+      <a href="https://www.instagram.com/raman_institute_oftechnologies/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#E1306C" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#E1306C" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#E1306C"/></svg>Instagram</a> <a href="https://www.youtube.com/@RITAnkalagi" target="_blank" rel="noopener" style="margin-left:14px;"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>YouTube</a><a href="https://www.linkedin.com/search/results/companies/?keywords=Raman%20Institute%20of%20Technologies%20Ankalgi" target="_blank" rel="noopener" style="margin-left:14px;"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7 10h2.4v7H7zM8.2 6.8a1.4 1.4 0 110 2.8 1.4 1.4 0 010-2.8zM11 10h2.3v1c.4-.7 1.2-1.2 2.3-1.2 2.2 0 2.7 1.4 2.7 3.3V17h-2.4v-3.5c0-.9 0-1.9-1.2-1.9s-1.3.9-1.3 1.8V17H11z"/></svg>LinkedIn</a><a href="https://www.google.com/maps/search/?api=1&amp;query=499+Gokak+Belagavi+Main+Road+Ankalgi+Karnataka+591101" target="_blank" rel="noopener" style="margin-left:14px;"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><path fill="#EA4335" d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>Location</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js?v=20261208"></script>
+  <script src="../js/chat-proxy-config.js?v=20261208"></script>
+  <script src="../js/chatbot.js?v=20261208"></script>
+<script src="../js/effects3d.js?v=20261208"></script>
+<script>window.addEventListener('load', function(){ if(window.Effects3D){ Effects3D.initTilt('.alumni-card', {max:6, scale:1.03}); } });</script>
+<script>
+function registerAlumni(){
+  const name=document.getElementById('aName').value.trim();
+  if(!name){alert('Please enter your name.');return;}
+  const btn=event.target;
+  btn.innerHTML='<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M20 6L9 17l-5-5"/></svg>Registered Successfully!';
+  btn.style.background='linear-gradient(135deg,#22c55e,#16a34a)';
+  setTimeout(()=>{btn.innerHTML='<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Register as Alumni';btn.style.background='';},3000);
+}
+</script>
+
+<script>
+// Load admin-added alumni at top of grid
+function loadAdminAlumni(){
+  const arr = DB.arr('alumni');
+  if(!arr.length) return;
+  const grid = document.querySelector('.alumni-grid');
+  if(!grid) return;
+  arr.slice().reverse().forEach(a => {
+    const card = document.createElement('div');
+    card.className = 'alumni-card fade-up';
+    const initials = a.name ? a.name.charAt(0).toUpperCase() : '?';
+    card.innerHTML = `
+      ${a.photo
+        ? `<img src="${a.photo}" alt="${a.name}" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid rgba(var(--navy-rgb),0.5);margin:0 auto 12px;display:block;"/>`
+        : `<div class="alumni-avatar" style="background:linear-gradient(135deg,var(--navy),var(--gray-700));">${initials}</div>`
+      }
+      <div class="alumni-name">${a.name}</div>
+      <div class="alumni-course">${a.course||''}</div>
+      ${a.job ? `<div class="alumni-job"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>${a.job}</div>` : ''}
+      ${a.quote ? `<div class="alumni-quote">"${a.quote}"</div>` : ''}
+      ${a.year ? `<div class="alumni-year">Batch ${a.year}</div>` : ''}
+    `;
+    grid.insertBefore(card, grid.firstChild);
+  });
+}
+if (window.DB && DB.cloud.isOn()) {
+  DB.cloud.pull('alumni').then(loadAdminAlumni);
+  DB.cloud.pull('settings').then(function(){ if (window.SiteContent) SiteContent.applyOverrides(); });
+} else {
+  loadAdminAlumni();
+}
+</script>
+  <script src="../js/consent.js?v=20261208"></script>
+<script id="js-year-script">document.querySelectorAll(".js-year").forEach(function(e){e.textContent=new Date().getFullYear();});</script>
+</body>
+</html>

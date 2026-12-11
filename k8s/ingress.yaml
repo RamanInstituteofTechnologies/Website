@@ -1,0 +1,20 @@
+# Optional — only apply this once you have a real cloud cluster (EKS,
+# GKE, etc.) with a domain pointed at it. For local Minikube practice,
+# `minikube service raman-site-service` (see the doc) is simpler and
+# doesn't need this at all.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: raman-site-ingress
+spec:
+  rules:
+    - host: yourdomain.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: raman-site-service
+                port:
+                  number: 80

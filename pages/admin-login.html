@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <link rel="icon" href="/favicon.ico?v=150" sizes="any"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=150"/>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=150"/>
+  <link rel="manifest" href="/site.webmanifest"/>
+  <meta name="theme-color" content="#2B2A66"/>
+  <title>Admin Login | Raman Institute</title>
+  <meta name="description" content="Admin login for Raman Institute of Technologies."/>
+
+  <script src="../js/cloud-config.js?v=20261208"></script>
+  <script src="../js/db.js?v=20261208"></script>
+  <script src="../js/theme.js?v=20261208"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap"/>
+  <link rel="stylesheet" href="../css/style.css?v=20261208"/><text y='.9em' font-size='90'>🔐</text></svg>"/>
+  <script src="../js/auth.js?v=20261208"></script>
+  <style>
+    body{background:linear-gradient(135deg,var(--gray-50),var(--white));min-height:100vh;display:flex;align-items:center;justify-content:center;overflow-x:hidden;padding:16px;box-sizing:border-box;}
+    .login-wrap{width:100%;max-width:420px;padding:1.5rem;}
+    .login-card{background:#ffffff;border:1px solid rgba(var(--navy-rgb),0.1);border-radius:24px;padding:48px 40px;box-shadow:0 20px 60px rgba(var(--navy-rgb),0.12);}
+    @media(max-width:420px){ .login-wrap{padding:0.75rem;} .login-card{padding:32px 22px;} }
+    .login-logo{text-align:center;margin-bottom:2rem;}
+    .login-logo .circle{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--gray-700));display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',serif;font-size:28px;font-weight:900;color:var(--white);margin:0 auto 16px;box-shadow:0 0 0 4px rgba(var(--navy-rgb),0.2);}
+    .login-logo h1{font-family:'Bricolage Grotesque',serif;color:var(--navy);font-size:1.5rem;font-weight:700;margin-bottom:4px;}
+    .login-logo p{color:rgba(var(--navy-rgb),0.72);font-size:13px;}
+    .field{margin-bottom:18px;}
+    .field label{display:block;font-size:12px;font-weight:700;color:rgba(var(--navy-rgb),0.65);margin-bottom:7px;letter-spacing:0.06em;text-transform:uppercase;}
+    .field input{width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid rgba(var(--navy-rgb),0.15);background:var(--white);color:var(--navy);font-family:'Outfit',sans-serif;font-size:14px;outline:none;transition:all 0.3s;}
+    .field input:focus{border-color:rgba(var(--navy-rgb),0.76);background:rgba(var(--navy-rgb),0.06);}
+    .field input::placeholder{color:rgba(var(--navy-rgb),0.66);}
+    .login-btn{width:100%;padding:14px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--gray-700));color:var(--white);font-weight:700;font-size:15px;border:none;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.3s;margin-top:8px;}
+    .login-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(var(--navy-rgb),0.4);}
+    .error-msg{background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);border-radius:10px;padding:11px 16px;color:#b91c1c;font-size:13px;margin-bottom:16px;display:none;}
+    .back-link{display:block;text-align:center;margin-top:20px;color:rgba(var(--navy-rgb),0.71);font-size:13px;transition:all 0.3s;}
+    .back-link:hover{color:rgba(var(--navy-rgb),0.75);}
+    .hint{background:rgba(var(--navy-rgb),0.08);border:1px solid rgba(var(--navy-rgb),0.22);border-radius:10px;padding:11px 16px;color:rgba(var(--navy-rgb),0.65);font-size:12px;margin-top:16px;text-align:center;}
+    .hint strong{color:var(--gray-700);}
+    .dots{position:fixed;inset:0;background-image:radial-gradient(rgba(var(--navy-rgb),0.06) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;}
+  </style>
+</head>
+<body>
+<div class="dots"></div>
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="../logo.png" alt="Logo" style="width:88px;height:88px;object-fit:contain;margin:0 auto 16px;display:block;filter:drop-shadow(0 0 14px rgba(var(--navy-rgb),0.35));"/>
+      <h1>Admin Panel</h1>
+      <p>Raman Institute of Technologies</p>
+    </div>
+    <div class="error-msg" id="errMsg">❌ Incorrect username or password.</div>
+    <div class="field">
+      <label>Username</label>
+      <input type="text" id="uname" placeholder="Enter admin username" autocomplete="username"/>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="pwd" placeholder="Enter password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/>
+    </div>
+    <button class="login-btn" id="loginBtn" onclick="doLogin()">🔐 Login to Admin Panel</button>
+    <div class="hint" id="lockHint" style="display:none;"></div>
+    <a href="../index.html" class="back-link">← Back to Website</a>
+  </div>
+</div>
+<script>
+  // if already logged in with a valid session, go straight to the dashboard
+  if (window.Auth && Auth.checkSession()) window.location.href = 'admin-dashboard.html';
+
+  function fmtTime(ms) {
+    const m = Math.floor(ms / 60000), s = Math.floor((ms % 60000) / 1000);
+    return m > 0 ? `${m}m ${s}s` : `${s}s`;
+  }
+
+  function refreshLockUI() {
+    const lock = Auth.checkLockout();
+    const btn = document.getElementById('loginBtn');
+    const hint = document.getElementById('lockHint');
+    if (lock.locked) {
+      btn.disabled = true;
+      btn.style.opacity = '0.5';
+      btn.style.cursor = 'not-allowed';
+      hint.style.display = 'block';
+      hint.innerHTML = `🔒 Too many failed attempts. Try again in <strong>${fmtTime(lock.remainingMs)}</strong>.`;
+      setTimeout(refreshLockUI, 1000);
+    } else {
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      btn.style.cursor = 'pointer';
+      hint.style.display = 'none';
+    }
+  }
+  refreshLockUI();
+
+  async function doLogin() {
+    const lock = Auth.checkLockout();
+    if (lock.locked) { refreshLockUI(); return; }
+    const u = document.getElementById('uname').value.trim();
+    const p = document.getElementById('pwd').value;
+    if (!u || !p) { document.getElementById('errMsg').style.display = 'block'; return; }
+    document.getElementById('loginBtn').textContent = 'Checking…';
+    const result = await Auth.login(u, p);
+    document.getElementById('loginBtn').textContent = '🔐 Login to Admin Panel';
+    if (result.success) {
+      // Also start the server-side session (unlocks private data such as enquiries).
+      // Best-effort: the dashboard still opens if the shared database is not set up.
+      try { if (window.DB && DB.cloud && DB.cloud.isOn()) await DB.cloud.adminLogin(u, p); } catch (e) {}
+      window.location.href = 'admin-dashboard.html';
+    } else {
+      document.getElementById('errMsg').style.display = 'block';
+      document.getElementById('pwd').value = '';
+      if (result.locked) { refreshLockUI(); }
+      else if (typeof result.attemptsLeft === 'number' && result.attemptsLeft <= 2) {
+        document.getElementById('errMsg').textContent = `❌ Incorrect username or password. ${result.attemptsLeft} attempt(s) left before a temporary lockout.`;
+      }
+    }
+  }
+</script>
+</body>
+</html>

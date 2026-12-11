@@ -1,0 +1,42 @@
+# ============================================================
+# RAMAN INSTITUTE — docker-compose.yml
+# ------------------------------------------------------------
+# The whole stack (website + MySQL database) with one command:
+#   docker compose up --build
+# Then open http://localhost:8080 — the site, the chatbot's AI, and
+# the shared MySQL database (Admin Dashboard -> Settings -> Cloud
+# Database -> Test Connection) all work immediately, zero manual
+# setup. MySQL's official image auto-runs mysql/schema.sql on its
+# first startup, so the tables are already there.
+#
+# This is the same docker-compose.yml referenced throughout
+# DEPLOY-DOCKER-K8S-AWS.md's practice exercises.
+# ============================================================
+
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: ritdata
+      DB_USER: root
+      DB_PASS: practice123
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: practice123
+      MYSQL_DATABASE: ritdata
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./mysql/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    ports:
+      - "3306:3306"   # optional — lets you connect a GUI (TablePlus, DBeaver) to poke around
+
+volumes:
+  dbdata:

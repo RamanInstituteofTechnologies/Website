@@ -1,0 +1,13 @@
+{
+  "name": "raman-institute-of-technologies",
+  "version": "1.6.5",
+  "description": "Official website for Raman Institute of Technologies - Fashion, Computer, Networking, DevOps & Tuition",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx live-server --port=3000 --open=index.html",
+    "dev": "npx live-server --port=3000"
+  },
+  "keywords": ["education", "fashion designing", "computer courses", "networking", "devops", "tuition"],
+  "author": "Raman Institute of Technologies",
+  "license": "ISC"
+}

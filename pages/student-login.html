@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <link rel="icon" href="/favicon.ico?v=150" sizes="any"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=150"/>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=150"/>
+  <link rel="manifest" href="/site.webmanifest"/>
+  <meta name="theme-color" content="#2B2A66"/>
+  <title>Student Login | Raman Institute</title>
+  <meta name="description" content="Student login for Raman Institute of Technologies, Ankalgi."/>
+
+  <script src="../js/cloud-config.js?v=20261208"></script>
+  <script src="../js/db.js?v=20261208"></script>
+  <script src="../js/theme.js?v=20261208"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap"/>
+  <link rel="stylesheet" href="../css/style.css?v=20261208"/>
+  <script src="../js/student-auth.js?v=20261208"></script>
+  <style>
+    body{background:linear-gradient(135deg,var(--gray-50),var(--white));min-height:100vh;display:flex;align-items:center;justify-content:center;overflow-x:hidden;padding:16px;box-sizing:border-box;}
+    .login-wrap{width:100%;max-width:420px;padding:1.5rem;}
+    .login-card{background:#ffffff;border:1px solid rgba(var(--navy-rgb),0.1);border-radius:24px;padding:48px 40px;box-shadow:0 20px 60px rgba(var(--navy-rgb),0.12);}
+    @media(max-width:420px){ .login-wrap{padding:0.75rem;} .login-card{padding:32px 22px;} }
+    .login-logo{text-align:center;margin-bottom:2rem;}
+    .login-logo h1{font-family:'Bricolage Grotesque',serif;color:var(--navy);font-size:1.5rem;font-weight:700;margin-bottom:4px;}
+    .login-logo p{color:rgba(var(--navy-rgb),0.72);font-size:13px;}
+    .field{margin-bottom:18px;}
+    .field label{display:block;font-size:12px;font-weight:700;color:rgba(var(--navy-rgb),0.65);margin-bottom:7px;letter-spacing:0.06em;text-transform:uppercase;}
+    .field input{width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid rgba(var(--navy-rgb),0.15);background:var(--white);color:var(--navy);font-family:'Outfit',sans-serif;font-size:14px;outline:none;transition:all 0.3s;}
+    .field input:focus{border-color:rgba(var(--navy-rgb),0.76);background:rgba(var(--navy-rgb),0.06);}
+    .field input::placeholder{color:rgba(var(--navy-rgb),0.66);}
+    .login-btn{width:100%;padding:14px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--gray-700));color:var(--white);font-weight:700;font-size:15px;border:none;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.3s;margin-top:8px;}
+    .login-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(var(--navy-rgb),0.4);}
+    .error-msg{background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);border-radius:10px;padding:11px 16px;color:#b91c1c;font-size:13px;margin-bottom:16px;display:none;}
+    .back-link{display:block;text-align:center;margin-top:20px;color:rgba(var(--navy-rgb),0.71);font-size:13px;transition:all 0.3s;}
+    .back-link:hover{color:rgba(var(--navy-rgb),0.75);}
+    .hint{background:rgba(var(--navy-rgb),0.08);border:1px solid rgba(var(--navy-rgb),0.22);border-radius:10px;padding:11px 16px;color:rgba(var(--navy-rgb),0.65);font-size:12px;margin-top:16px;text-align:center;}
+    .hint strong{color:var(--gray-700);}
+    .google-btn{width:100%;padding:13px;border-radius:12px;background:#fff;border:1.5px solid rgba(var(--navy-rgb),0.18);color:var(--navy);font-weight:600;font-size:14px;cursor:pointer;font-family:'Outfit',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;transition:all 0.3s;}
+    .google-btn:hover{background:rgba(var(--navy-rgb),0.04);border-color:rgba(var(--navy-rgb),0.66);}
+    .google-btn:disabled{opacity:0.6;cursor:default;}
+    .divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:rgba(var(--navy-rgb),0.68);font-size:12px;text-transform:uppercase;letter-spacing:0.06em;}
+    .divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(var(--navy-rgb),0.12);}
+    .unlinked-notice{background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);border-radius:10px;padding:14px 16px;color:#92660c;font-size:12.5px;margin-bottom:16px;line-height:1.6;}
+    .unlinked-notice button{margin-top:8px;background:none;border:none;color:var(--navy);font-weight:700;text-decoration:underline;cursor:pointer;font-size:12.5px;padding:0;}
+    .dots{position:fixed;inset:0;background-image:radial-gradient(rgba(var(--navy-rgb),0.06) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;}
+  </style>
+</head>
+<body>
+<div class="dots"></div>
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="../logo.png" alt="Logo" style="width:88px;height:88px;object-fit:contain;margin:0 auto 16px;display:block;filter:drop-shadow(0 0 14px rgba(var(--navy-rgb),0.35));"/>
+      <h1>🎓 Student Login</h1>
+      <p>Raman Institute of Technologies — Exam Portal</p>
+    </div>
+    <div id="unlinkedNotice"></div>
+    <button class="google-btn" id="googleBtn" onclick="doGoogleLogin()">
+      <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.9c1.7-1.57 2.68-3.87 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.9-2.26c-.8.54-1.84.86-3.06.86-2.35 0-4.34-1.59-5.05-3.72H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.95 10.7A5.4 5.4 0 0 1 3.67 9c0-.59.1-1.17.28-1.7V4.97H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.03l2.99-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.51.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.97l2.99 2.33C4.66 5.17 6.65 3.58 9 3.58z"/></svg>
+      Continue with Google
+    </button>
+    <div class="divider">or</div>
+    <div class="error-msg" id="errMsg">❌ Incorrect Roll No or Password.</div>
+    <div class="field">
+      <label>Roll Number</label>
+      <input type="text" id="roll" placeholder="Enter your Roll No" autocomplete="username"/>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="pwd" placeholder="Enter password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/>
+    </div>
+    <button class="login-btn" id="loginBtn" onclick="doLogin()">🎓 Login to Exam Portal</button>
+    <div class="hint">📌 First time here? Your default password is your <strong>Roll Number</strong> (ask your instructor if it's been changed).</div>
+    <a href="student-register.html" class="back-link" style="margin-top:8px;font-weight:600;">New student? Register here →</a>
+    <a href="../index.html" class="back-link">← Back to Website</a>
+  </div>
+</div>
+<script>
+  (async function () {
+    if (window.StudentAuth && StudentAuth.checkSession()) {
+      window.location.href = 'student-dashboard.html';
+      return;
+    }
+
+    // If we just landed here after a Google redirect, try to complete login
+    const googleBtn = document.getElementById('googleBtn');
+    if (window.location.hash.includes('access_token') || window.location.search.includes('code=')) {
+      googleBtn.textContent = 'Signing in…';
+      googleBtn.disabled = true;
+      const result = await StudentAuth.tryCompleteGoogleLogin();
+      if (result.success) {
+        window.location.href = 'student-dashboard.html';
+        return;
+      } else if (result.reason === 'unlinked') {
+        document.getElementById('unlinkedNotice').innerHTML = `
+          <div class="unlinked-notice">
+            ⚠️ Signed in to Google as <strong>${result.email}</strong>, but this account isn't linked to any student yet.
+            Ask your Admin to add this email to your student profile, or log in below with your Roll Number instead.
+            <br/><button onclick="doSignOutGoogle()">Try a different Google account</button>
+          </div>`;
+      }
+      googleBtn.textContent = 'Continue with Google';
+      googleBtn.disabled = false;
+    }
+  })();
+
+  async function doGoogleLogin() {
+    document.getElementById('googleBtn').textContent = 'Redirecting to Google…';
+    document.getElementById('googleBtn').disabled = true;
+    await StudentAuth.startGoogleLogin();
+    document.getElementById('googleBtn').textContent = 'Continue with Google';
+    document.getElementById('googleBtn').disabled = false;
+  }
+
+  async function doSignOutGoogle() {
+    await StudentAuth.signOutGoogle();
+    window.location.href = window.location.pathname;
+  }
+
+  async function doLogin() {
+    const r = document.getElementById('roll').value.trim();
+    const p = document.getElementById('pwd').value;
+    if (!r || !p) { document.getElementById('errMsg').style.display = 'block'; document.getElementById('errMsg').textContent = '❌ Please enter both Roll No and Password.'; return; }
+    document.getElementById('loginBtn').textContent = 'Checking…';
+    const result = await StudentAuth.login(r, p);
+    document.getElementById('loginBtn').textContent = '🎓 Login to Exam Portal';
+    if (result.success) {
+      window.location.href = 'student-dashboard.html';
+    } else {
+      document.getElementById('errMsg').style.display = 'block';
+      document.getElementById('errMsg').textContent = result.reason === 'notfound'
+        ? '❌ Roll No not found. Please check with the office.'
+        : '❌ Incorrect password. Try again or ask your instructor to reset it.';
+      document.getElementById('pwd').value = '';
+    }
+  }
+</script>
+</body>
+</html>

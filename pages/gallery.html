@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="See our classrooms, computer lab, fashion design lab, events and celebrations at Raman Institute of Technologies, Ankalgi."/>
+  <link rel="canonical" href="https://YOUR-DOMAIN-HERE/pages/gallery.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Raman Institute of Technologies"/>
+  <meta property="og:locale" content="en_IN"/>
+  <meta property="og:title" content="Photo Gallery | Raman Institute of Technologies"/>
+  <meta property="og:description" content="See our classrooms, computer lab, fashion design lab, events and celebrations at Raman Institute of Technologies, Ankalgi."/>
+  <meta property="og:url" content="https://YOUR-DOMAIN-HERE/pages/gallery.html"/>
+  <meta property="og:image" content="https://YOUR-DOMAIN-HERE/images/og-image.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Raman Institute of Technologies logo with the courses offered"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Photo Gallery | Raman Institute of Technologies"/>
+  <meta name="twitter:description" content="See our classrooms, computer lab, fashion design lab, events and celebrations at Raman Institute of Technologies, Ankalgi."/>
+  <meta name="twitter:image" content="https://YOUR-DOMAIN-HERE/images/og-image.jpg"/>
+  <link rel="icon" href="/favicon.ico?v=150" sizes="any"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=150"/>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=150"/>
+  <link rel="manifest" href="/site.webmanifest"/>
+  <meta name="theme-color" content="#2B2A66"/>
+  <title>Photo Gallery | Raman Institute of Technologies</title>
+  <script src="../js/cloud-config.js?v=20261208"></script>
+  <script src="../js/db.js?v=20261208"></script>
+  <script src="../js/site-content.js?v=20261208"></script>
+  <script src="../js/theme.js?v=20261208"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&display=swap"/>
+  <link rel="stylesheet" href="../css/style.css?v=20261208"/>
+  <style>
+    .gallery-full{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;perspective:1400px;}
+    .gcard{transform-style:preserve-3d;will-change:transform;}
+    .gcard{border-radius:16px;overflow:hidden;position:relative;cursor:pointer;transition:all 0.3s;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;}
+    .gcard:hover{transform:scale(1.03);box-shadow:0 16px 48px rgba(0,0,0,0.18);}
+    .gcard:hover .gcard-overlay{opacity:1;}
+    .gcard-photo{padding:0;}
+    .gcard-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+    .gcard-icon{font-size:60px;transition:transform 0.3s;}
+    .gcard:hover .gcard-icon{transform:scale(1.15);}
+    .gcard-overlay{position:absolute;inset:0;background:rgba(var(--navy-rgb),0.8);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:all 0.3s;color:var(--white);text-align:center;padding:20px;}
+    .gcard-overlay h3{font-size:1.1rem;margin-bottom:6px;}
+    .gcard-overlay p{font-size:13px;opacity:0.85;}
+    .filter-tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:3rem;}
+    .ftab{padding:9px 22px;border-radius:100px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid var(--gray-200);background:var(--white);color:var(--gray-700);transition:all 0.3s;}
+    .ftab.active,.ftab:hover{background:var(--purple);color:var(--white);border-color:var(--purple);}
+    .lightbox{position:fixed;inset:0;background:rgba(var(--navy-rgb),0.75);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+    .lightbox.open{opacity:1;pointer-events:all;}
+    .lightbox-content{background:var(--white);border-radius:24px;padding:40px;max-width:500px;width:90%;text-align:center;transform:scale(0.9);transition:transform 0.3s;}
+    .lightbox.open .lightbox-content{transform:scale(1);}
+    .lightbox-icon{font-size:80px;margin-bottom:16px;}
+    .lightbox-content h2{color:var(--navy);font-size:1.5rem;margin-bottom:8px;}
+    .lightbox-content p{color:rgba(var(--navy-rgb),0.76);font-size:14px;margin-bottom:20px;}
+    .lb-close{background:rgba(var(--navy-rgb),0.12);border:none;color:var(--navy);padding:10px 24px;border-radius:100px;cursor:pointer;font-size:14px;font-family:'Outfit',sans-serif;transition:all 0.3s;}
+    .lb-close:hover{background:rgba(var(--navy-rgb),0.25);}
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <img src="../logo.png" alt="Raman Institute Logo" style="width:60px;height:60px;object-fit:contain;flex-shrink:0;"/>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="alumni.html">Alumni</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-enroll">Enroll Now</a></li>
+      <li class="nav-social">
+        <a href="https://www.instagram.com/raman_institute_oftechnologies/" target="_blank" rel="noopener" title="Instagram" class="nav-soc-ic"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#E1306C" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#E1306C" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#E1306C"/></svg></a>
+        <a href="https://www.youtube.com/@RITAnkalagi" target="_blank" rel="noopener" title="YouTube" class="nav-soc-ic"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg></a><a href="https://www.linkedin.com/search/results/companies/?keywords=Raman%20Institute%20of%20Technologies%20Ankalgi" target="_blank" rel="noopener" title="LinkedIn" class="nav-soc-ic"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7 10h2.4v7H7zM8.2 6.8a1.4 1.4 0 110 2.8 1.4 1.4 0 010-2.8zM11 10h2.3v1c.4-.7 1.2-1.2 2.3-1.2 2.2 0 2.7 1.4 2.7 3.3V17h-2.4v-3.5c0-.9 0-1.9-1.2-1.9s-1.3.9-1.3 1.8V17H11z"/></svg></a><a href="https://www.google.com/maps/search/?api=1&amp;query=499+Gokak+Belagavi+Main+Road+Ankalgi+Karnataka+591101" target="_blank" rel="noopener" title="Location" class="nav-soc-ic"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><path fill="#EA4335" d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg></a>
+      </li>
+      <li><a href="student-login.html" style="background:rgba(var(--gold-rgb),0.18);border:1px solid rgba(var(--gold-rgb),0.45);color:var(--navy);padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;white-space:nowrap;"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Student Login</a></li>
+      <li><a href="admin-login.html" style="background:rgba(var(--navy-rgb),0.15);border:1px solid rgba(var(--navy-rgb),0.35);color:var(--navy);padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;white-space:nowrap;"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Admin</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mobile-menu">
+    <a href="../index.html"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M3 11l9-8 9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg>Home</a><a href="courses.html"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Courses</a>
+    <a href="gallery.html"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Gallery</a>
+    <a href="alumni.html"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Alumni</a><a href="contact.html"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg>Contact</a>
+    <a href="contact.html" style="background:rgba(var(--gold-rgb),0.16);border:1px solid rgba(var(--gold-rgb),0.4);border-bottom:none !important;border-radius:8px;padding:12px 14px;margin-top:8px;color:var(--navy);font-weight:700;"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>Enroll Now</a>
+    <a href="https://www.instagram.com/raman_institute_oftechnologies/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#E1306C" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#E1306C" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#E1306C"/></svg>Instagram</a>
+    <a href="https://www.youtube.com/@RITAnkalagi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>YouTube</a><a href="https://www.linkedin.com/search/results/companies/?keywords=Raman%20Institute%20of%20Technologies%20Ankalgi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7 10h2.4v7H7zM8.2 6.8a1.4 1.4 0 110 2.8 1.4 1.4 0 010-2.8zM11 10h2.3v1c.4-.7 1.2-1.2 2.3-1.2 2.2 0 2.7 1.4 2.7 3.3V17h-2.4v-3.5c0-.9 0-1.9-1.2-1.9s-1.3.9-1.3 1.8V17H11z"/></svg>LinkedIn</a><a href="https://www.google.com/maps/search/?api=1&amp;query=499+Gokak+Belagavi+Main+Road+Ankalgi+Karnataka+591101" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><path fill="#EA4335" d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>Location</a>
+    <a href="student-login.html" style="background:rgba(var(--gold-rgb),0.16);border:1px solid rgba(var(--gold-rgb),0.4);border-bottom:none !important;border-radius:8px;padding:12px 14px;margin-top:8px;color:var(--navy);font-weight:700;"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Student Login</a>
+    <a href="admin-login.html" style="background:rgba(var(--gold-rgb),0.16);border:1px solid rgba(var(--gold-rgb),0.4);border-bottom:none !important;border-radius:8px;padding:12px 14px;margin-top:8px;color:var(--navy);font-weight:700;"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Admin Login</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>Our <span class="highlight">Gallery</span></h1>
+    <p>Campus life, events, lab sessions and student achievements</p>
+  </div>
+</div>
+
+<section style="background:var(--gray-50);padding:80px 0;">
+  <div class="container">
+    <div class="filter-tabs">
+      <button class="ftab active" data-filter="all"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>All Photos</button>
+      <button class="ftab" data-filter="fashion"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M16 3l4 4-3.5 3.5L15 9v11a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1V9l-1.5 1.5L4 7l4-4 3 2h2l3-2z"/></svg>Fashion</button>
+      <button class="ftab" data-filter="computer"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M2 18h20"/></svg>Computer Lab</button>
+      <button class="ftab" data-filter="network"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Networking</button>
+      <button class="ftab" data-filter="devops"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>DevOps</button>
+      <button class="ftab" data-filter="tuition"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Tuition</button>
+      <button class="ftab" data-filter="events"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5L12 2z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg>Events</button>
+    </div>
+
+    <div class="gallery-full" id="galleryGrid">
+
+      <h3 style="grid-column:1/-1;color:var(--navy);font-size:1rem;font-weight:700;margin:0 0 4px;opacity:0.65;letter-spacing:0.05em;text-transform:uppercase;"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Campus Photos</h3>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Raman Building.jpeg','Raman Institute Building','The Raman Institute of Technologies campus building.')">
+        <img src="../images/Raman Building.jpeg" alt="Raman Institute Building" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Raman Institute Building</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>The Raman Institute of Technologies campus building.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/our institue from outside.jpeg','Institute – Outside View','Our institute as seen from outside.')">
+        <img src="../images/our institue from outside.jpeg" alt="Institute – Outside View" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Institute – Outside View</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Our institute as seen from outside.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/opening ceremony.jpeg','Opening Ceremony','Highlights from our institute\'s opening ceremony.')">
+        <img src="../images/opening ceremony.jpeg" alt="Opening Ceremony" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Opening Ceremony</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5L12 2z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg>Highlights from our institute&#x27;s opening ceremony.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/opening ceremony 1.jpeg','Opening Ceremony','Guests and students at the opening ceremony.')">
+        <img src="../images/opening ceremony 1.jpeg" alt="Opening Ceremony" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Opening Ceremony</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5L12 2z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg>Guests and students at the opening ceremony.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/opening ceremony 2.jpeg','Opening Ceremony','Moments from the opening ceremony celebrations.')">
+        <img src="../images/opening ceremony 2.jpeg" alt="Opening Ceremony" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Opening Ceremony</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5L12 2z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg>Moments from the opening ceremony celebrations.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/opening ceremony 3.jpeg','Opening Ceremony','Opening ceremony program in progress.')">
+        <img src="../images/opening ceremony 3.jpeg" alt="Opening Ceremony" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Opening Ceremony</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5L12 2z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg>Opening ceremony program in progress.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/opening ceremony 4.jpeg','Opening Ceremony','Dignitaries and staff at the opening ceremony.')">
+        <img src="../images/opening ceremony 4.jpeg" alt="Opening Ceremony" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Opening Ceremony</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5L12 2z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg>Dignitaries and staff at the opening ceremony.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/opening ceremony 7.jpeg','Opening Ceremony','A memorable moment from the opening ceremony.')">
+        <img src="../images/opening ceremony 7.jpeg" alt="Opening Ceremony" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Opening Ceremony</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5L12 2z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg>A memorable moment from the opening ceremony.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/opening ceremony 9.jpeg','Opening Ceremony','Closing moments of the opening ceremony.')">
+        <img src="../images/opening ceremony 9.jpeg" alt="Opening Ceremony" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Opening Ceremony</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5L12 2z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg>Closing moments of the opening ceremony.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Quiz Compitation.jpeg','Quiz Competition','Students participating in our quiz competition.')">
+        <img src="../images/Quiz Compitation.jpeg" alt="Quiz Competition" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Quiz Competition</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M12 4a3 3 0 0 0-3 3 3 3 0 0 0-3 3 3 3 0 0 0 1 5 3 3 0 0 0 3 4 3 3 0 0 0 4-1 3 3 0 0 0 4-4 3 3 0 0 0 1-5 3 3 0 0 0-3-3 3 3 0 0 0-3-3"/></svg>Students participating in our quiz competition.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Quiz Compitation 1.jpeg','Quiz Competition','Competitors answering questions during the quiz.')">
+        <img src="../images/Quiz Compitation 1.jpeg" alt="Quiz Competition" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Quiz Competition</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M12 4a3 3 0 0 0-3 3 3 3 0 0 0-3 3 3 3 0 0 0 1 5 3 3 0 0 0 3 4 3 3 0 0 0 4-1 3 3 0 0 0 4-4 3 3 0 0 0 1-5 3 3 0 0 0-3-3 3 3 0 0 0-3-3"/></svg>Competitors answering questions during the quiz.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Quiz Compitation 2.jpeg','Quiz Competition','Prize winners of the quiz competition.')">
+        <img src="../images/Quiz Compitation 2.jpeg" alt="Quiz Competition" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Quiz Competition</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M12 4a3 3 0 0 0-3 3 3 3 0 0 0-3 3 3 3 0 0 0 1 5 3 3 0 0 0 3 4 3 3 0 0 0 4-1 3 3 0 0 0 4-4 3 3 0 0 0 1-5 3 3 0 0 0-3-3 3 3 0 0 0-3-3"/></svg>Prize winners of the quiz competition.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/summer camp farwell.jpeg','Summer Camp Farewell','Farewell celebrations for our summer camp batch.')">
+        <img src="../images/summer camp farwell.jpeg" alt="Summer Camp Farewell" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Summer Camp Farewell</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Farewell celebrations for our summer camp batch.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/summer camp farwell 2.jpeg','Summer Camp Farewell','Students and staff at the summer camp farewell.')">
+        <img src="../images/summer camp farwell 2.jpeg" alt="Summer Camp Farewell" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Summer Camp Farewell</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Students and staff at the summer camp farewell.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/summer camp farwell 3.jpeg','Summer Camp Farewell','Group photo from the summer camp farewell.')">
+        <img src="../images/summer camp farwell 3.jpeg" alt="Summer Camp Farewell" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Summer Camp Farewell</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Group photo from the summer camp farewell.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/womens day celebration.jpeg','Women\'s Day Celebration','Celebrating Women\'s Day at our institute.')">
+        <img src="../images/womens day celebration.jpeg" alt="Women&#x27;s Day Celebration" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Women&#x27;s Day Celebration</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5L12 2z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg>Celebrating Women&#x27;s Day at our institute.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/fun activity.jpeg','Fun Activity','Students enjoying a fun activity session.')">
+        <img src="../images/fun activity.jpeg" alt="Fun Activity" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Fun Activity</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5L12 2z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg>Students enjoying a fun activity session.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/ladies skill developemnet.jpeg','Ladies Skill Development','Skill development program for women.')">
+        <img src="../images/ladies skill developemnet.jpeg" alt="Ladies Skill Development" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Ladies Skill Development</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M12 2a5 5 0 0 0-3.5 8.5L7 12l1.5 1.5A5 5 0 1 0 12 2z"/><path d="M9 15l-4 4"/><path d="M9.5 19.5l-1-1"/></svg>Skill development program for women.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/lowes skill developemnet.jpeg','Skill Development (Junior Batch)','Skill development session for our junior batch.')">
+        <img src="../images/lowes skill developemnet.jpeg" alt="Skill Development (Junior Batch)" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Skill Development (Junior Batch)</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M19.44 12.86c.29-.17.61-.29.94-.35a3.3 3.3 0 0 0 0-6.5 3.3 3.3 0 0 0-2.5-4.46 3.3 3.3 0 0 0-6.5 0 3.3 3.3 0 0 0-2.5 4.46 3.3 3.3 0 0 0 0 6.5c.33.06.65.18.94.35"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>Skill development session for our junior batch.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="tuition" onclick="openLBImg('../images/Class room.jpeg','Classroom','Students in a classroom tuition session.')">
+        <img src="../images/Class room.jpeg" alt="Classroom" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Classroom</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Students in a classroom tuition session.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="tuition" onclick="openLBImg('../images/Class room 1.jpeg','Classroom','A classroom learning session in progress.')">
+        <img src="../images/Class room 1.jpeg" alt="Classroom" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Classroom</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>A classroom learning session in progress.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="tuition" onclick="openLBImg('../images/class room 2.jpeg','Classroom','Students attending a classroom lecture.')">
+        <img src="../images/class room 2.jpeg" alt="Classroom" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Classroom</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Students attending a classroom lecture.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="tuition" onclick="openLBImg('../images/class room 3.jpeg','Classroom','Interactive classroom teaching session.')">
+        <img src="../images/class room 3.jpeg" alt="Classroom" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Classroom</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Interactive classroom teaching session.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="tuition" onclick="openLBImg('../images/Class room 4.jpeg','Classroom','Another view of our tuition classroom.')">
+        <img src="../images/Class room 4.jpeg" alt="Classroom" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Classroom</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Another view of our tuition classroom.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="computer" onclick="openLBImg('../images/Computer lab 1.jpeg','Computer Lab','Students working in our computer lab.')">
+        <img src="../images/Computer lab 1.jpeg" alt="Computer Lab" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Computer Lab</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M2 18h20"/></svg>Students working in our computer lab.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="computer" onclick="openLBImg('../images/Coputer lab.jpeg','Computer Lab','Our fully equipped computer lab.')">
+        <img src="../images/Coputer lab.jpeg" alt="Computer Lab" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Computer Lab</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M2 18h20"/></svg>Our fully equipped computer lab.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="computer" onclick="openLBImg('../images/Computer Batch for Lowers.jpeg','Computer Batch (Junior)','Junior batch students during computer class.')">
+        <img src="../images/Computer Batch for Lowers.jpeg" alt="Computer Batch (Junior)" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Computer Batch (Junior)</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M2 18h20"/></svg>Junior batch students during computer class.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="computer" onclick="openLBImg('../images/Lowes Computer classes.jpeg','Computer Classes (Junior Batch)','Junior batch students learning computer basics.')">
+        <img src="../images/Lowes Computer classes.jpeg" alt="Computer Classes (Junior Batch)" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Computer Classes (Junior Batch)</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M2 18h20"/></svg>Junior batch students learning computer basics.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="computer" onclick="openLBImg('../images/computer classes.jpeg','Computer Classes','Students attending computer training classes.')">
+        <img src="../images/computer classes.jpeg" alt="Computer Classes" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Computer Classes</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M2 18h20"/></svg>Students attending computer training classes.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="fashion" onclick="openLBImg('../images/Fashion Design lab 2.jpeg','Fashion Design Lab','Students working in the fashion design lab.')">
+        <img src="../images/Fashion Design lab 2.jpeg" alt="Fashion Design Lab" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Fashion Design Lab</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M16 3l4 4-3.5 3.5L15 9v11a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1V9l-1.5 1.5L4 7l4-4 3 2h2l3-2z"/></svg>Students working in the fashion design lab.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="fashion" onclick="openLBImg('../images/fashion design lab.jpeg','Fashion Design Lab','Hands-on fashion design lab session.')">
+        <img src="../images/fashion design lab.jpeg" alt="Fashion Design Lab" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Fashion Design Lab</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M16 3l4 4-3.5 3.5L15 9v11a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1V9l-1.5 1.5L4 7l4-4 3 2h2l3-2z"/></svg>Hands-on fashion design lab session.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="fashion" onclick="openLBImg('../images/fashion design lab 1.jpeg','Fashion Design Lab','Students practising garment design.')">
+        <img src="../images/fashion design lab 1.jpeg" alt="Fashion Design Lab" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Fashion Design Lab</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M16 3l4 4-3.5 3.5L15 9v11a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1V9l-1.5 1.5L4 7l4-4 3 2h2l3-2z"/></svg>Students practising garment design.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="fashion" onclick="openLBImg('../images/fashion design lab 3.jpeg','Fashion Design Lab','Fashion design students at work.')">
+        <img src="../images/fashion design lab 3.jpeg" alt="Fashion Design Lab" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Fashion Design Lab</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M16 3l4 4-3.5 3.5L15 9v11a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1V9l-1.5 1.5L4 7l4-4 3 2h2l3-2z"/></svg>Fashion design students at work.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="fashion" onclick="openLBImg('../images/fashion design Completed batch.jpeg','Fashion Design – Completed Batch','A batch of students who completed the fashion design course.')">
+        <img src="../images/fashion design Completed batch.jpeg" alt="Fashion Design – Completed Batch" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Fashion Design – Completed Batch</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>A batch of students who completed the fashion design course.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="fashion" onclick="openLBImg('../images/fashion design Completed batch 1.jpeg','Fashion Design – Completed Batch','Graduating fashion design students.')">
+        <img src="../images/fashion design Completed batch 1.jpeg" alt="Fashion Design – Completed Batch" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Fashion Design – Completed Batch</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Graduating fashion design students.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="fashion" onclick="openLBImg('../images/fashion design theory.jpeg','Fashion Design Theory Class','Fashion design theory class in session.')">
+        <img src="../images/fashion design theory.jpeg" alt="Fashion Design Theory Class" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Fashion Design Theory Class</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Fashion design theory class in session.</p></div>
+      </div>
+
+      <div class="gcard g1 fade-up" data-cat="fashion" onclick="openLB('👗','Fashion Design Studio','Students working on garment patterns and designs in our well-equipped fashion studio.')">
+        <div class="gcard-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;display:inline-block;flex-shrink:0;"><path d="M16 3l4 4-3.5 3.5L15 9v11a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1V9l-1.5 1.5L4 7l4-4 3 2h2l3-2z"/></svg></div>
+        <div class="gcard-overlay"><h3>Fashion Studio</h3><p>Design Lab · Pattern Making</p></div>
+      </div>
+      <div class="gcard g2 fade-up fade-up-d1" data-cat="computer" onclick="openLB('💻','Computer Lab','Our modern computer lab with 30+ systems, high-speed internet and latest software.')">
+        <div class="gcard-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;display:inline-block;flex-shrink:0;"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M2 18h20"/></svg></div>
+        <div class="gcard-overlay"><h3>Computer Lab</h3><p>30+ Systems · High Speed Net</p></div>
+      </div>
+      <div class="gcard g3 fade-up fade-up-d2" data-cat="network" onclick="openLB('🌐','Network Lab','Live rack setup with routers, switches and real enterprise networking equipment.')">
+        <div class="gcard-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;display:inline-block;flex-shrink:0;"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="gcard-overlay"><h3>Network Lab</h3><p>Live Rack · Real Equipment</p></div>
+      </div>
+      <div class="gcard g4 fade-up" data-cat="devops" onclick="openLB('⚙️','DevOps Lab','Server room with cloud setup, Docker containers and CI/CD pipeline demonstrations.')">
+        <div class="gcard-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;display:inline-block;flex-shrink:0;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+        <div class="gcard-overlay"><h3>DevOps Lab</h3><p>Servers · Cloud · Docker</p></div>
+      </div>
+      <div class="gcard g5 fade-up fade-up-d1" data-cat="tuition" onclick="openLB('📖','Smart Classroom','Modern smart classrooms equipped with projectors and digital learning tools for tuition classes.')">
+        <div class="gcard-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;display:inline-block;flex-shrink:0;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <div class="gcard-overlay"><h3>Tuition Classroom</h3><p>Smart Board · All Subjects</p></div>
+      </div>
+      <div class="gcard g7 fade-up fade-up-d2" data-cat="fashion" onclick="openLB('✂️','Tailoring Lab','Students practising hands-on stitching and tailoring with industrial sewing machines.')">
+        <div class="gcard-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;display:inline-block;flex-shrink:0;"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88"/><path d="M14.47 14.48L20 20"/><path d="M8.12 8.12L12 12"/></svg></div>
+        <div class="gcard-overlay"><h3>Tailoring Lab</h3><p>Sewing Machines · Practical</p></div>
+      </div>
+      <div class="gcard g6 fade-up" data-cat="events" onclick="openLB('🎓','Graduation Ceremony','Annual graduation ceremony celebrating the achievements of our students.')">
+        <div class="gcard-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;display:inline-block;flex-shrink:0;"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></div>
+        <div class="gcard-overlay"><h3>Graduation Day</h3><p>Annual Ceremony · 2024 Batch</p></div>
+      </div>
+      <div class="gcard g8 fade-up fade-up-d1" data-cat="events" onclick="openLB('🏆','Annual Function','Annual day celebration with cultural programs, award ceremony and student performances.')">
+        <div class="gcard-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;display:inline-block;flex-shrink:0;"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L6 22l6-3 6 3-2.5-8.5"/></svg></div>
+        <div class="gcard-overlay"><h3>Annual Function</h3><p>Awards · Cultural Programs</p></div>
+      </div>
+      <div class="gcard g1 fade-up fade-up-d2" data-cat="fashion" onclick="openLB('🧵','Fashion Show','Student fashion show showcasing their final projects and designer collections.')">
+        <div class="gcard-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;display:inline-block;flex-shrink:0;"><path d="M12 2a5 5 0 0 0-3.5 8.5L7 12l1.5 1.5A5 5 0 1 0 12 2z"/><path d="M9 15l-4 4"/><path d="M9.5 19.5l-1-1"/></svg></div>
+        <div class="gcard-overlay"><h3>Fashion Show</h3><p>Student Collections · Final Year</p></div>
+      </div>
+      <div class="gcard g3 fade-up" data-cat="network" onclick="openLB('🔌','Hardware Lab','Students learning PC assembly, motherboard components and hardware troubleshooting.')">
+        <div class="gcard-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;display:inline-block;flex-shrink:0;"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v3a6 6 0 0 1-12 0V8z"/></svg></div>
+        <div class="gcard-overlay"><h3>Hardware Lab</h3><p>PC Assembly · Repair Training</p></div>
+      </div>
+      <div class="gcard g4 fade-up fade-up-d1" data-cat="computer" onclick="openLB('🎨','DTP Lab','Desktop publishing and graphic design lab with CorelDRAW and Photoshop.')">
+        <div class="gcard-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;display:inline-block;flex-shrink:0;"><circle cx="13.5" cy="6.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="17.5" cy="10.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="6.5" cy="12.5" r="1.3" fill="currentColor" stroke="none"/><path d="M12 22a10 10 0 1 1 8-16.2c1 1.3 0 3.2-1.6 3.2h-2a2 2 0 0 0-1.4 3.4c.8.8.4 2.2-.7 2.5A3 3 0 0 0 12 22z"/></svg></div>
+        <div class="gcard-overlay"><h3>DTP Lab</h3><p>CorelDRAW · Photoshop</p></div>
+      </div>
+      <div class="gcard g5 fade-up fade-up-d2" data-cat="events" onclick="openLB('🎉','Industrial Visit','Students on industrial visit to corporate offices and tech companies.')">
+        <div class="gcard-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;display:inline-block;flex-shrink:0;"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5L12 2z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></svg></div>
+        <div class="gcard-overlay"><h3>Industrial Visit</h3><p>Corporate Exposure · Field Trip</p></div>
+      </div>
+      <div class="gcard g2 fade-up" data-cat="tuition" onclick="openLB('📐','Maths Class','Interactive mathematics sessions for secondary school students.')">
+        <div class="gcard-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;display:inline-block;flex-shrink:0;"><path d="M3 17l14-14 4 4-14 14H3v-4z"/><path d="M14.5 5.5l4 4"/><path d="M11 9l1.5 1.5"/><path d="M8 12l1.5 1.5"/></svg></div>
+        <div class="gcard-overlay"><h3>Maths Class</h3><p>Interactive · Board Level</p></div>
+      </div>
+      <div class="gcard g6 fade-up fade-up-d1" data-cat="devops" onclick="openLB('🐳','Docker Workshop','Hands-on Docker and Kubernetes workshop with live container deployments.')">
+        <div class="gcard-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;display:inline-block;flex-shrink:0;"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h.79a4.5 4.5 0 1 1 0 9z"/></svg></div>
+        <div class="gcard-overlay"><h3>Docker Workshop</h3><p>Containers · Live Deployment</p></div>
+      </div>
+      <div class="gcard g7 fade-up fade-up-d2" data-cat="events" onclick="openLB('🌟','Prize Distribution','Annual prize distribution ceremony recognising top performers across all courses.')">
+        <div class="gcard-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;display:inline-block;flex-shrink:0;"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z"/></svg></div>
+        <div class="gcard-overlay"><h3>Prize Distribution</h3><p>Top Performers · Certificates</p></div>
+      </div>
+      <div class="gcard g8 fade-up" data-cat="tuition" onclick="openLB('🔬','Science Lab','Science practical sessions for middle and secondary school students.')">
+        <div class="gcard-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;display:inline-block;flex-shrink:0;"><path d="M9 2v6l-6 10a2 2 0 0 0 1.7 3h14.6a2 2 0 0 0 1.7-3l-6-10V2"/><path d="M8 2h8"/><path d="M7 15h10"/></svg></div>
+        <div class="gcard-overlay"><h3>Science Lab</h3><p>Practicals · Experiments</p></div>
+      </div>
+
+    
+      <h3 style="grid-column:1/-1;color:var(--navy);font-size:1rem;font-weight:700;margin:16px 0 4px;opacity:0.65;letter-spacing:0.05em;text-transform:uppercase;"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M12 6c1-2 3-3 5-2 0 2-1 3-2 4 2 1 3 3 3 5a8 8 0 0 1-16 0c0-2 1-4 3-5-1-1-2-2-2-4 2-1 4 0 5 2z"/></svg>Teachers' Day Celebration</h3>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Teachers Day handmade card.jpeg','Handmade Thank-You Card','A student\'s handmade thank-you card for their class teacher on Teachers\' Day.')">
+        <img src="../images/Teachers Day handmade card.jpeg" alt="Handmade Thank-You Card" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Handmade Thank-You Card</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>A student&#x27;s handmade thank-you card for their class teacher on Teachers&#x27; Day.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Teachers Day medal ceremony 1.jpeg','Teachers\' Day Medal Ceremony','A student being felicitated with a medal during the Teachers\' Day celebration.')">
+        <img src="../images/Teachers Day medal ceremony 1.jpeg" alt="Teachers&#x27; Day Medal Ceremony" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Teachers&#x27; Day Medal Ceremony</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L6 22l6-3 6 3-2.5-8.5"/></svg>A student being felicitated with a medal during the Teachers&#x27; Day celebration.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Teachers Day speech.jpeg','Teachers\' Day Speech','A staff member addressing students during the Teachers\' Day program.')">
+        <img src="../images/Teachers Day speech.jpeg" alt="Teachers&#x27; Day Speech" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Teachers&#x27; Day Speech</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>A staff member addressing students during the Teachers&#x27; Day program.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Teachers Day boys dance performance.jpeg','Dance Performance','Students performing a dance number as part of the Teachers\' Day celebration.')">
+        <img src="../images/Teachers Day boys dance performance.jpeg" alt="Dance Performance" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Dance Performance</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Students performing a dance number as part of the Teachers&#x27; Day celebration.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Teachers Day medal ceremony 2.jpeg','Teachers\' Day Medal Ceremony','A student receiving a medal for their achievement.')">
+        <img src="../images/Teachers Day medal ceremony 2.jpeg" alt="Teachers&#x27; Day Medal Ceremony" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Teachers&#x27; Day Medal Ceremony</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L6 22l6-3 6 3-2.5-8.5"/></svg>A student receiving a medal for their achievement.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Teachers Day medal ceremony 3.jpeg','Teachers\' Day Medal Ceremony','Celebrating a student\'s achievement with a medal.')">
+        <img src="../images/Teachers Day medal ceremony 3.jpeg" alt="Teachers&#x27; Day Medal Ceremony" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Teachers&#x27; Day Medal Ceremony</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L6 22l6-3 6 3-2.5-8.5"/></svg>Celebrating a student&#x27;s achievement with a medal.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Teachers Day group photo with medals.jpeg','Medal Winners Group Photo','Students proudly showing off their medals with their teacher.')">
+        <img src="../images/Teachers Day group photo with medals.jpeg" alt="Medal Winners Group Photo" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Medal Winners Group Photo</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L6 22l6-3 6 3-2.5-8.5"/></svg>Students proudly showing off their medals with their teacher.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Teachers Day medal presentation.jpeg','Medal Presentation','A teacher presenting a medal to a student during the celebration.')">
+        <img src="../images/Teachers Day medal presentation.jpeg" alt="Medal Presentation" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Medal Presentation</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L6 22l6-3 6 3-2.5-8.5"/></svg>A teacher presenting a medal to a student during the celebration.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Teachers Day medal ceremony 4.jpeg','Teachers\' Day Medal Ceremony','Another proud moment from the medal ceremony.')">
+        <img src="../images/Teachers Day medal ceremony 4.jpeg" alt="Teachers&#x27; Day Medal Ceremony" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Teachers&#x27; Day Medal Ceremony</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L6 22l6-3 6 3-2.5-8.5"/></svg>Another proud moment from the medal ceremony.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Teachers Day medal ceremony 5.jpeg','Teachers\' Day Medal Ceremony','Recognizing student achievements on Teachers\' Day.')">
+        <img src="../images/Teachers Day medal ceremony 5.jpeg" alt="Teachers&#x27; Day Medal Ceremony" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Teachers&#x27; Day Medal Ceremony</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L6 22l6-3 6 3-2.5-8.5"/></svg>Recognizing student achievements on Teachers&#x27; Day.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Teachers Day dance performance.jpeg','Dance Performance','Students dressed up and performing for Teachers\' Day.')">
+        <img src="../images/Teachers Day dance performance.jpeg" alt="Dance Performance" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Dance Performance</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Students dressed up and performing for Teachers&#x27; Day.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Teachers Day fashion show pose.jpeg','Fashion Show Segment','Students striking a pose during a fun fashion show segment.')">
+        <img src="../images/Teachers Day fashion show pose.jpeg" alt="Fashion Show Segment" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Fashion Show Segment</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>Students striking a pose during a fun fashion show segment.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Teachers Day prayer performance.jpeg','Prayer Performance','Students performing a prayer song during the program.')">
+        <img src="../images/Teachers Day prayer performance.jpeg" alt="Prayer Performance" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Prayer Performance</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg>Students performing a prayer song during the program.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Teachers Day student anchor.jpeg','Student Anchor','A student anchoring the Teachers\' Day program.')">
+        <img src="../images/Teachers Day student anchor.jpeg" alt="Student Anchor" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Student Anchor</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>A student anchoring the Teachers&#x27; Day program.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Teachers Day student speech.jpeg','Student Speech','A student delivering a speech during the celebration.')">
+        <img src="../images/Teachers Day student speech.jpeg" alt="Student Speech" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Student Speech</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>A student delivering a speech during the celebration.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Teachers Day host speech.jpeg','Program Host','A student hosting a segment of the Teachers\' Day celebration.')">
+        <img src="../images/Teachers Day host speech.jpeg" alt="Program Host" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Program Host</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>A student hosting a segment of the Teachers&#x27; Day celebration.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Teachers Day fun pose 1.jpeg','Fun Moment','A playful moment captured during the Teachers\' Day celebration.')">
+        <img src="../images/Teachers Day fun pose 1.jpeg" alt="Fun Moment" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Fun Moment</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg>A playful moment captured during the Teachers&#x27; Day celebration.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Teachers Day fun pose 2.jpeg','Fun Moment','Students enjoying themselves during the celebration.')">
+        <img src="../images/Teachers Day fun pose 2.jpeg" alt="Fun Moment" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Fun Moment</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg>Students enjoying themselves during the celebration.</p></div>
+      </div>
+      <div class="gcard gcard-photo fade-up" data-cat="events" onclick="openLBImg('../images/Teachers Day group fun pose.jpeg','Group Fun Pose','A group of students striking a fun pose together.')">
+        <img src="../images/Teachers Day group fun pose.jpeg" alt="Group Fun Pose" loading="lazy"/>
+        <div class="gcard-overlay"><h3>Group Fun Pose</h3><p><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg>A group of students striking a fun pose together.</p></div>
+      </div>
+</div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLB(event)">
+  <div class="lightbox-content">
+    <div class="lightbox-icon" id="lbIcon">🎓</div>
+    <h2 id="lbTitle">Title</h2>
+    <p id="lbDesc">Description</p>
+    <button class="lb-close" onclick="document.getElementById('lightbox').classList.remove('open')"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>Close</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" aria-label="Raman Institute of Technologies home"><img src="../logo.png" alt="Logo" style="width:62px;height:62px;object-fit:contain;"/></a>
+        <div style="margin-top:10px;"><div style="font-family:'Bricolage Grotesque',serif;color:var(--navy);font-size:15px;font-weight:700;">Raman Institute of Technologies</div></div>
+        <p data-sc="footerDesc" style="font-size:13.5px;color:rgba(var(--navy-rgb),0.76);line-height:1.8;max-width:280px;margin-top:10px;">Fashion · Computer · Networking · DevOps · Tuition 1–10</p>
+        <div style="margin-top:14px;font-size:12px;color:rgba(var(--navy-rgb),0.74);line-height:1.9;">
+          <div data-sc="footerAddress"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>499, Gokak Belagavi Main Road, Opposite Government Hospital, Ankalgi, Karnataka 591101</div>
+          <div style="margin-top:4px;"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+917090335000" data-sc-tel="phone1" style="color:rgba(var(--navy-rgb),0.7);">70903 35000</a> &nbsp;|&nbsp; <a href="tel:+917204109887" data-sc-tel="phone2" style="color:rgba(var(--navy-rgb),0.7);">72041 09887</a></div>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Courses</h4><a href="courses.html">Fashion Designing</a><a href="courses.html">Computer</a><a href="courses.html">Networking</a><a href="courses.html">DevOps</a></div>
+      <div class="footer-col"><h4>Tuition</h4><a href="courses.html">Class 1–4</a><a href="courses.html">Class 5–7</a><a href="courses.html">Class 8–10</a></div>
+      <div class="footer-col"><h4>Links</h4><a href="../index.html">Home</a><a href="gallery.html">Gallery</a><a href="alumni.html">Alumni</a><a href="contact.html">Contact</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span class="js-year">2026</span> Raman Institute of Technologies. All rights reserved. &nbsp;·&nbsp; <a href="privacy-policy.html" style="color:rgba(var(--navy-rgb),0.72);">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms-conditions.html" style="color:rgba(var(--navy-rgb),0.72);">Terms &amp; Conditions</a> &nbsp;·&nbsp; <span class="app-version" style="opacity:0.6;">v1.4.0</span></p>
+      <a href="https://www.instagram.com/raman_institute_oftechnologies/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#E1306C" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#E1306C" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#E1306C"/></svg>Instagram</a> <a href="https://www.youtube.com/@RITAnkalagi" target="_blank" rel="noopener" style="margin-left:14px;"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>YouTube</a><a href="https://www.linkedin.com/search/results/companies/?keywords=Raman%20Institute%20of%20Technologies%20Ankalgi" target="_blank" rel="noopener" style="margin-left:14px;"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7 10h2.4v7H7zM8.2 6.8a1.4 1.4 0 110 2.8 1.4 1.4 0 010-2.8zM11 10h2.3v1c.4-.7 1.2-1.2 2.3-1.2 2.2 0 2.7 1.4 2.7 3.3V17h-2.4v-3.5c0-.9 0-1.9-1.2-1.9s-1.3.9-1.3 1.8V17H11z"/></svg>LinkedIn</a><a href="https://www.google.com/maps/search/?api=1&amp;query=499+Gokak+Belagavi+Main+Road+Ankalgi+Karnataka+591101" target="_blank" rel="noopener" style="margin-left:14px;"><svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true" class="brand-ic" style="flex-shrink:0;"><path fill="#EA4335" d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>Location</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js?v=20261208"></script>
+  <script src="../js/chat-proxy-config.js?v=20261208"></script>
+  <script src="../js/chatbot.js?v=20261208"></script>
+<script src="../js/effects3d.js?v=20261208"></script>
+<script>
+  // ── Load admin-uploaded photos at the TOP of gallery ──
+  function loadAdminPhotos(){
+    const photos = DB.arr('gallery');
+    if(!photos.length){ if (window.Effects3D) Effects3D.initTilt('.gcard', {max: 5, scale: 1.02}); return; }
+    const grid = document.getElementById('galleryGrid');
+    const adminSection = document.createElement('div');
+    adminSection.style.cssText='grid-column:1/-1;';
+    adminSection.innerHTML='<h3 style="color:var(--navy);font-size:1rem;font-weight:700;margin-bottom:14px;opacity:0.6;letter-spacing:0.05em;text-transform:uppercase;"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Recent Photos</h3>';
+    grid.insertBefore(adminSection, grid.firstChild);
+
+    photos.slice().reverse().forEach(p=>{
+      const card = document.createElement('div');
+      card.className='gcard fade-up';
+      card.dataset.cat = p.cat || 'events';
+      card.style.cursor='pointer';
+      if(p.photo){
+        card.style.backgroundImage=`url('${p.photo}')`;
+        card.style.backgroundSize='cover';
+        card.style.backgroundPosition='center';
+      }
+      card.innerHTML=`
+        ${!p.photo?`<div class="gcard-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;display:inline-block;flex-shrink:0;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>`:''}
+        <div class="gcard-overlay">
+          <h3>${p.title}</h3>
+          ${p.caption?`<p>${p.caption}</p>`:''}
+        </div>`;
+      card.onclick=()=>openLBPhoto(p);
+      grid.insertBefore(card, adminSection.nextSibling);
+    });
+    if (window.Effects3D) Effects3D.initTilt('.gcard', {max: 5, scale: 1.02});
+  }
+
+  function openLBPhoto(p){
+    const lb = document.getElementById('lightbox');
+    const content = lb.querySelector('.lightbox-content');
+    content.innerHTML = p.photo
+      ? `<img src="${p.photo}" alt="${p.title}" style="width:100%;max-width:500px;border-radius:14px;margin-bottom:16px;display:block;"/>
+         <h2 id="lbTitle">${p.title}</h2>
+         ${p.caption?`<p id="lbDesc">${p.caption}</p>`:''}
+         <button class="lb-close" onclick="document.getElementById('lightbox').classList.remove('open')"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>Close</button>`
+      : `<div style="font-size:60px;margin-bottom:12px;"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;display:inline-block;flex-shrink:0;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
+         <h2>${p.title}</h2>${p.caption?`<p>${p.caption}</p>`:''}
+         <button class="lb-close" onclick="document.getElementById('lightbox').classList.remove('open')"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>Close</button>`;
+    lb.classList.add('open');
+  }
+
+  function openLBImg(src,title,desc){
+    const lb = document.getElementById('lightbox');
+    lb.querySelector('.lightbox-content').innerHTML=`
+      <img src="${src}" alt="${title}" style="width:100%;max-width:500px;border-radius:14px;margin-bottom:16px;display:block;"/>
+      <h2 id="lbTitle">${title}</h2>
+      <p id="lbDesc">${desc}</p>
+      <button class="lb-close" onclick="document.getElementById('lightbox').classList.remove('open')"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>Close</button>`;
+    lb.classList.add('open');
+  }
+  function openLB(icon,title,desc){
+    const lb = document.getElementById('lightbox');
+    lb.querySelector('.lightbox-content').innerHTML=`
+      <div class="lightbox-icon">${icon}</div>
+      <h2 id="lbTitle">${title}</h2>
+      <p id="lbDesc">${desc}</p>
+      <button class="lb-close" onclick="document.getElementById('lightbox').classList.remove('open')"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-right:0.32em;display:inline-block;flex-shrink:0;"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>Close</button>`;
+    lb.classList.add('open');
+  }
+  function closeLB(e){
+    if(e.target.id==='lightbox') document.getElementById('lightbox').classList.remove('open');
+  }
+  // Filter
+  document.querySelectorAll('.ftab').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const f=btn.dataset.filter;
+      document.querySelectorAll('.gcard').forEach(card=>{
+        card.style.display=(f==='all'||card.dataset.cat===f)?'':'none';
+      });
+    });
+  });
+
+  if (window.DB && DB.cloud.isOn()) {
+    DB.cloud.pull('gallery').then(loadAdminPhotos);
+    DB.cloud.pull('settings').then(function(){ if (window.SiteContent) SiteContent.applyOverrides(); });
+  } else {
+    loadAdminPhotos();
+  }
+</script>
+  <script src="../js/consent.js?v=20261208"></script>
+<script id="js-year-script">document.querySelectorAll(".js-year").forEach(function(e){e.textContent=new Date().getFullYear();});</script>
+</body>
+</html>

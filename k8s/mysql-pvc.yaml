@@ -1,0 +1,14 @@
+# Without this, MySQL's data lives only inside the pod's container
+# filesystem — deleting/rescheduling the pod (which Kubernetes does
+# routinely) would wipe the database. This PVC gives it storage that
+# survives the pod being replaced.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
