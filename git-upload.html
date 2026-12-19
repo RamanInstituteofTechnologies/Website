@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Git Upload — Raman Institute of Technologies</title>
+<style>
+  :root{--ink:#1f2a44;--muted:#5b6785;--line:#d9dff0;--bg:#f3f5fb;--ok:#13804a;--bad:#c0392b;--brand:#2e3a8c;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  .wrap{max-width:900px;margin:0 auto;padding:26px 16px 80px}
+  h1{font-size:1.6rem;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:18px;box-shadow:0 6px 18px rgba(31,42,68,.06)}
+  .card h2{font-size:1.08rem;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+  .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-size:14px;font-weight:700}
+  .hint{color:var(--muted);font-size:14px;margin:4px 0 12px}
+  label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+  input[type=text],input[type=password]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+  button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;background:var(--brand);color:#fff}
+  button.sec{background:#e8ebf7;color:var(--brand)}
+  button.sm{padding:5px 10px;font-size:13px}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+  .grid2{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+  @media(max-width:600px){.grid2{grid-template-columns:1fr}}
+  .chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px;font-weight:400}
+  .chk input{margin-top:4px}
+  .status{margin-top:12px;font-size:14px;padding:10px 12px;border-radius:10px;background:#f6f8ff;border:1px solid var(--line)}
+  .status.ok{background:#e9f8ef;border-color:#b6e3c8;color:#0d5c34}
+  .status.bad{background:#fdecea;border-color:#f5b8b0;color:#8f2418}
+  .drop{border:2px dashed #aab4dd;border-radius:16px;padding:34px 16px;text-align:center;background:#fafbff;transition:.2s}
+  .drop.over{background:#eef1ff;border-color:var(--brand)}
+  .drop b{font-size:1.05rem}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+  td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  td input{width:100%;padding:5px 8px;border:1px solid var(--line);border-radius:8px;font:inherit}
+  .tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#e8ebf7;color:var(--brand);white-space:nowrap}
+  .tag.new{background:#e1f6e9;color:#0d6b3a}.tag.upd{background:#fff0d6;color:#8a5a00}.tag.same{background:#eee;color:#666}
+  .scroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+  #log{background:#0f172a;color:#d7e0ff;border-radius:12px;padding:14px;font:13px/1.55 ui-monospace,Consolas,monospace;max-height:260px;overflow:auto;white-space:pre-wrap;min-height:54px}
+  .ok{color:#7be3a8}.bad{color:#ff9b8f}
+  details{margin-top:12px;font-size:14px}
+  details ol{margin:8px 0 0 18px;padding:0}details li{margin:5px 0}
+  a{color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>⬆️ Git Upload</h1>
+  <p class="sub">Drop your files, folders or a whole <b>.zip</b> — they go straight into your GitHub repo in <b>one commit</b>, so Netlify deploys only once.</p>
+
+  <!-- 1. CONNECT -->
+  <div class="card">
+    <h2><span class="num">1</span> Connect to GitHub <small style="font-weight:400;color:var(--muted)">(one time)</small></h2>
+    <p class="hint">Paste the details once. Tick “Remember” and this device will not ask again.</p>
+    <div class="grid2">
+      <div><label for="repo">Repository (owner/name)</label><input id="repo" type="text" placeholder="RamanInstituteofTechnologies/RAMAN_IT" autocomplete="off"/></div>
+      <div><label for="branch">Branch</label><input id="branch" type="text" value="main" autocomplete="off"/></div>
+    </div>
+    <label for="token">GitHub token</label>
+    <input id="token" type="password" placeholder="github_pat_…" autocomplete="off"/>
+    <label class="chk"><input type="checkbox" id="remember" checked/> <span>Remember on this device (saved only in this browser). Do <b>not</b> tick this on a shared computer.</span></label>
+    <div class="row"><button id="btnConnect">Connect</button><button class="sec" id="btnForget">Forget token</button></div>
+    <div class="status" id="connStatus">Not connected yet.</div>
+    <details>
+      <summary><b>How to get a token (2 minutes, one time)</b></summary>
+      <ol>
+        <li>On GitHub click your profile picture → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+        <li>Name: <i>RIT upload</i>. Expiration: choose 90 days (you can make a new one later).</li>
+        <li><b>Repository access</b> → <i>Only select repositories</i> → choose your website repo.</li>
+        <li><b>Permissions</b> → <i>Repository permissions</i> → <b>Contents</b> → <b>Read and write</b>.</li>
+        <li><b>Generate token</b>, copy it, paste it above, press <b>Connect</b>.</li>
+      </ol>
+    </details>
+  </div>
+
+  <!-- 2. FILES -->
+  <div class="card">
+    <h2><span class="num">2</span> Add your files</h2>
+    <div class="drop" id="drop">
+      <b>Drag &amp; drop files, folders or a .zip here</b>
+      <div class="hint">or use the buttons</div>
+      <div class="row" style="justify-content:center">
+        <button class="sec" id="btnFiles">Choose files</button>
+        <button class="sec" id="btnFolder">Choose a folder</button>
+      </div>
+    </div>
+    <input type="file" id="pickFiles" multiple hidden/>
+    <input type="file" id="pickFolder" webkitdirectory directory multiple hidden/>
+    <label for="folder">Put everything inside this folder of the repo <small style="font-weight:400;color:var(--muted)">(leave empty for the top level)</small></label>
+    <input id="folder" type="text" placeholder="e.g. images/students" autocomplete="off"/>
+    <label class="chk"><input type="checkbox" id="unzip" checked/> <span><b>Unzip .zip files</b> and upload what is inside (the top folder of the zip is removed — perfect for a website package)</span></label>
+    <label class="chk"><input type="checkbox" id="shrink"/> <span>Shrink big photos (jpg/png over 1 MB) before uploading</span></label>
+    <div class="scroll" id="listBox" style="display:none"><table><thead><tr><th>Path in repo</th><th>Size</th><th>Status</th><th></th></tr></thead><tbody id="list"></tbody></table></div>
+    <div class="row"><span id="count" class="hint" style="margin:0">No files yet.</span><button class="sec sm" id="btnClear">Clear list</button><button class="sec sm" id="btnCheck">Check what changed</button></div>
+  </div>
+
+  <!-- 3. UPLOAD -->
+  <div class="card">
+    <h2><span class="num">3</span> Upload</h2>
+    <label for="msg">Commit message</label>
+    <input id="msg" type="text" value="Update from Git Upload" autocomplete="off"/>
+    <div class="row"><button id="btnUpload">⬆ Upload to GitHub</button></div>
+    <div class="status" id="result" style="display:none"></div>
+  </div>
+
+  <h2 style="font-size:1rem;margin:22px 0 8px">Progress</h2>
+  <div id="log">Ready.</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var items=[];            // {path, size, name, getBytes():Promise<Uint8Array>, status}
+  var remoteMap=null;      // path -> blob sha (from the repo), built by "Check what changed"
+  var busy=false;
+  var LS={repo:'ritGitRepo',branch:'ritGitBranch',token:'ritGitToken'};
+
+  function log(m,c){var s=document.createElement('span');if(c)s.className=c;s.textContent=m+'\n';$('#log').appendChild(s);$('#log').scrollTop=1e9;}
+  function setStatus(el,t,cls){el.textContent=t;el.className='status'+(cls?' '+cls:'');}
+  function fmt(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB';}
+  function cleanPath(p){return String(p).replace(/\\/g,'/').replace(/^\/+/,'').replace(/\/{2,}/g,'/');}
+  function folderPrefix(){var f=cleanPath($('#folder').value.trim()).replace(/\/+$/,'');return f?f+'/':'';}
+
+  /* ---------- saved settings ---------- */
+  try{
+    $('#repo').value=localStorage.getItem(LS.repo)||'';
+    $('#branch').value=localStorage.getItem(LS.branch)||'main';
+    var t=localStorage.getItem(LS.token);if(t){$('#token').value=t;}
+  }catch(e){}
+  function conf(){
+    var repo=$('#repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,'');
+    return {repo:repo,branch:$('#branch').value.trim()||'main',token:$('#token').value.trim()};
+  }
+  function saveConf(){
+    var c=conf();
+    try{
+      localStorage.setItem(LS.repo,c.repo);localStorage.setItem(LS.branch,c.branch);
+      if($('#remember').checked) localStorage.setItem(LS.token,c.token); else localStorage.removeItem(LS.token);
+    }catch(e){}
+  }
+  async function gh(path,opts){
+    var c=conf();opts=opts||{};
+    var r=await fetch('https://api.github.com/repos/'+c.repo+path,{method:opts.method||'GET',body:opts.body,headers:{'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github+json','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'}});
+    var j=await r.json().catch(function(){return {};});
+    if(!r.ok){var m=j.message||('GitHub error '+r.status);
+      if(r.status===401)m+=' — the token is wrong or expired. Make a new one.';
+      if(r.status===403||r.status===404)m+=' — check the repo name, and that the token has Contents: Read and write for this repo.';
+      var e=new Error(m);e.status=r.status;throw e;}
+    return j;
+  }
+  function validConf(){
+    var c=conf();
+    if(!/^[\w.-]+\/[\w.-]+$/.test(c.repo)) throw new Error('Repository should look like owner/name');
+    if(c.token.length<20) throw new Error('Paste your GitHub token.');
+    return c;
+  }
+  async function connect(){
+    try{
+      var c=validConf();
+      setStatus($('#connStatus'),'Connecting…');
+      var r=await gh('');
+      if(r.permissions&&r.permissions.push===false) throw new Error('This token can read the repo but cannot write. Give it Contents: Read and write.');
+      await gh('/git/ref/heads/'+encodeURIComponent(c.branch));
+      saveConf();
+      setStatus($('#connStatus'),'✓ Connected to '+r.full_name+' ('+c.branch+')'+($('#remember').checked?' — remembered on this device.':'.'),'ok');
+      return true;
+    }catch(e){setStatus($('#connStatus'),'✗ '+e.message,'bad');return false;}
+  }
+
+  /* ---------- adding files ---------- */
+  function addItem(path,size,name,getBytes){
+    path=cleanPath(path);if(!path||/(^|\/)(\.DS_Store|Thumbs\.db)$/i.test(path)||/^__MACOSX\//.test(path)||/(^|\/)\.git\//.test(path))return;
+    items=items.filter(function(i){return i.path!==path;});
+    items.push({path:path,size:size,name:name,getBytes:getBytes,status:''});
+  }
+  function fileItem(file,relPath){
+    addItem(folderPrefix()+cleanPath(relPath||file.name),file.size,file.name,function(){return file.arrayBuffer().then(function(b){return new Uint8Array(b);});});
+  }
+  async function addZip(file){
+    if(!window.JSZip) throw new Error('The zip reader did not load — check your internet connection and reload.');
+    log('Reading '+file.name+' …');
+    var zip=await window.JSZip.loadAsync(file);
+    var names=Object.keys(zip.files).filter(function(n){return !zip.files[n].dir&&!/^__MACOSX\//.test(n)&&!/(^|\/)(\.DS_Store|Thumbs\.db)$/i.test(n);});
+    var top=null,same=names.length>0;
+    names.forEach(function(n){var p=n.split('/');if(p.length<2){same=false;return;}if(top===null)top=p[0];else if(top!==p[0])same=false;});
+    var strip=same&&top?top+'/':'';
+    names.forEach(function(n){
+      var zf=zip.files[n],rel=strip&&n.indexOf(strip)===0?n.slice(strip.length):n;
+      addItem(folderPrefix()+rel,(zf._data&&zf._data.uncompressedSize)||0,n.split('/').pop(),function(){return zf.async('uint8array');});
+    });
+    log('  '+names.length+' file(s) from the zip'+(strip?' (removed top folder "'+top+'")':''),'ok');
+  }
+  async function handleFiles(list){
+    for(var i=0;i<list.length;i++){
+      var f=list[i];
+      if($('#unzip').checked&&/\.zip$/i.test(f.name)) await addZip(f);
+      else fileItem(f,f.webkitRelativePath||f.name);
+    }
+    remoteMap=null;render();
+  }
+  async function walkEntry(entry,path,out){
+    if(entry.isFile){await new Promise(function(res){entry.file(function(f){out.push({file:f,path:path+f.name});res();},res);});}
+    else if(entry.isDirectory){
+      var rd=entry.createReader(),batch;
+      do{batch=await new Promise(function(res){rd.readEntries(res,function(){res([]);});});
+        for(var i=0;i<batch.length;i++) await walkEntry(batch[i],path+entry.name+'/',out);
+      }while(batch.length);
+    }
+  }
+  async function onDrop(e){
+    e.preventDefault();$('#drop').classList.remove('over');
+    var dt=e.dataTransfer,files=[],dirs=[];
+    if(dt.items&&dt.items.length&&dt.items[0].webkitGetAsEntry){
+      var out=[];
+      var entries=[];for(var i=0;i<dt.items.length;i++){var en=dt.items[i].webkitGetAsEntry&&dt.items[i].webkitGetAsEntry();if(en)entries.push(en);}
+      for(var k=0;k<entries.length;k++){
+        if(entries[k].isDirectory) await walkEntry(entries[k],'',out);
+        else await walkEntry(entries[k],'',out);
+      }
+      // zip files go through the zip reader; everything else is added as-is
+      for(var j=0;j<out.length;j++){
+        var o=out[j];
+        if($('#unzip').checked&&/\.zip$/i.test(o.file.name)&&o.path===o.file.name) await addZip(o.file); else fileItem(o.file,o.path);
+      }
+      remoteMap=null;render();
+    } else await handleFiles(dt.files);
+  }
+  function render(){
+    var tb=$('#list');tb.innerHTML='';
+    items.sort(function(a,b){return a.path<b.path?-1:1;});
+    items.forEach(function(it,idx){
+      var tr=document.createElement('tr');
+      var st=it.status==='new'?'<span class="tag new">new</span>':it.status==='upd'?'<span class="tag upd">changed</span>':it.status==='same'?'<span class="tag same">unchanged</span>':'';
+      tr.innerHTML='<td></td><td>'+fmt(it.size)+'</td><td>'+st+'</td><td><button class="sec sm">✕</button></td>';
+      var inp=document.createElement('input');inp.value=it.path;inp.onchange=function(){it.path=cleanPath(inp.value);remoteMap=null;};
+      tr.children[0].appendChild(inp);
+      tr.children[3].firstChild.onclick=function(){items.splice(items.indexOf(it),1);render();};
+      tb.appendChild(tr);
+    });
+    $('#listBox').style.display=items.length?'block':'none';
+    var total=items.reduce(function(s,i){return s+i.size;},0);
+    $('#count').textContent=items.length?items.length+' file(s), '+fmt(total):'No files yet.';
+  }
+
+  /* ---------- git helpers ---------- */
+  async function gitSha(bytes){
+    var head=new TextEncoder().encode('blob '+bytes.length+'\0');
+    var all=new Uint8Array(head.length+bytes.length);all.set(head,0);all.set(bytes,head.length);
+    var d=await crypto.subtle.digest('SHA-1',all);
+    return Array.prototype.map.call(new Uint8Array(d),function(b){return ('0'+b.toString(16)).slice(-2);}).join('');
+  }
+  function toB64(bytes){
+    var s='',CH=0x8000;
+    for(var i=0;i<bytes.length;i+=CH) s+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
+    return btoa(s);
+  }
+  function shrinkBytes(bytes,name){
+    return new Promise(function(res){
+      if(!/\.(jpe?g|png)$/i.test(name)||bytes.length<1048576) return res(null);
+      var blob=new Blob([bytes]),u=URL.createObjectURL(blob),img=new Image();
+      img.onload=function(){
+        var max=2000,s=Math.min(1,max/Math.max(img.width,img.height)),cv=document.createElement('canvas');
+        cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);
+        cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+        cv.toBlob(function(b){URL.revokeObjectURL(u);if(!b||b.size>=bytes.length)return res(null);b.arrayBuffer().then(function(ab){res(new Uint8Array(ab));});},'image/jpeg',0.85);
+      };
+      img.onerror=function(){URL.revokeObjectURL(u);res(null);};img.src=u;
+    });
+  }
+  async function loadRemote(){
+    var c=validConf();
+    var ref=await gh('/git/ref/heads/'+encodeURIComponent(c.branch));
+    var head=ref.object.sha,commit=await gh('/git/commits/'+head);
+    var tree=await gh('/git/trees/'+commit.tree.sha+'?recursive=1');
+    var map={};(tree.tree||[]).forEach(function(t){if(t.type==='blob')map[t.path]=t.sha;});
+    return {head:head,treeSha:commit.tree.sha,map:map,truncated:!!tree.truncated};
+  }
+  async function prepare(remote){
+    var summary={neu:0,upd:0,same:0};
+    for(var i=0;i<items.length;i++){
+      var it=items[i];
+      it.bytes=await it.getBytes();
+      if($('#shrink').checked){var sm=await shrinkBytes(it.bytes,it.name);if(sm){it.bytes=sm;it.size=sm.length;if(!/\.jpe?g$/i.test(it.path)){it.path=it.path.replace(/\.[^.\/]+$/,'')+'.jpg';}}}
+      it.sha=await gitSha(it.bytes);
+      var old=remote.map[it.path];
+      it.status=!old?'new':(old===it.sha?'same':'upd');
+      summary[it.status==='new'?'neu':it.status==='upd'?'upd':'same']++;
+    }
+    return summary;
+  }
+  async function check(){
+    if(!items.length){log('Add files first.','bad');return;}
+    try{
+      log('Comparing with the repo …');
+      var remote=await loadRemote();
+      var s=await prepare(remote);remoteMap=remote.map;render();
+      log('✓ '+s.neu+' new, '+s.upd+' changed, '+s.same+' unchanged (unchanged files are skipped).','ok');
+    }catch(e){log('✗ '+e.message,'bad');}
+  }
+
+  /* ---------- upload ---------- */
+  async function upload(){
+    var res=$('#result');res.style.display='none';$('#log').textContent='';
+    try{
+      if(!items.length) throw new Error('Add some files first.');
+      var c=validConf();
+      log('Connecting to '+c.repo+' ('+c.branch+') …');
+      var remote=await loadRemote();
+      if(remote.truncated) log('⚠ The repo is very large; unchanged-file detection may be incomplete.');
+      var s=await prepare(remote);render();
+      var todo=items.filter(function(i){return i.status!=='same';});
+      log(s.neu+' new, '+s.upd+' changed, '+s.same+' unchanged (skipped).');
+      if(!todo.length){log('Nothing to upload — the repo already has these exact files.','ok');setStatus(res,'Nothing to upload — everything is already up to date.','ok');res.style.display='block';return;}
+      var entries=[],done=0,idx=0;
+      async function worker(){
+        while(idx<todo.length){
+          var it=todo[idx++];
+          var bl=await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:toB64(it.bytes),encoding:'base64'})});
+          entries.push({path:it.path,mode:'100644',type:'blob',sha:bl.sha});
+          done++;if(done%5===0||done===todo.length)log('  uploaded '+done+' / '+todo.length);
+        }
+      }
+      await Promise.all([worker(),worker(),worker(),worker()]);
+      log('Creating the commit …');
+      var tree=await gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:remote.treeSha,tree:entries})});
+      var nc=await gh('/git/commits',{method:'POST',body:JSON.stringify({message:$('#msg').value.trim()||'Update from Git Upload',tree:tree.sha,parents:[remote.head]})});
+      await gh('/git/refs/heads/'+encodeURIComponent(c.branch),{method:'PATCH',body:JSON.stringify({sha:nc.sha})});
+      saveConf();
+      log('✓ Done — '+todo.length+' file(s) in ONE commit ('+nc.sha.slice(0,7)+'). Netlify will deploy once, in about a minute.','ok');
+      res.innerHTML='';
+      var a=document.createElement('a');a.href='https://github.com/'+c.repo+'/commit/'+nc.sha;a.target='_blank';a.rel='noopener';a.textContent='View the commit on GitHub';
+      res.appendChild(document.createTextNode('✓ Uploaded '+todo.length+' file(s) ('+s.same+' unchanged skipped). '));res.appendChild(a);
+      res.className='status ok';res.style.display='block';
+      items=[];render();
+    }catch(e){
+      log('✗ '+e.message,'bad');setStatus(res,'✗ '+e.message,'bad');res.style.display='block';
+    }
+  }
+
+  function guard(fn){return async function(){if(busy)return;busy=true;document.querySelectorAll('button').forEach(function(b){b.disabled=true;});try{await fn();}finally{busy=false;document.querySelectorAll('button').forEach(function(b){b.disabled=false;});}};}
+  $('#btnConnect').onclick=guard(connect);
+  $('#btnForget').onclick=function(){try{localStorage.removeItem(LS.token);}catch(e){}$('#token').value='';setStatus($('#connStatus'),'Token forgotten on this device. (Also delete it on GitHub if you will not use it again.)');};
+  $('#btnFiles').onclick=function(){$('#pickFiles').click();};
+  $('#btnFolder').onclick=function(){$('#pickFolder').click();};
+  $('#pickFiles').onchange=function(e){return handleFiles(e.target.files).catch(function(x){log('✗ '+x.message,'bad');}).then(function(){e.target.value='';});};
+  $('#pickFolder').onchange=function(e){return handleFiles(e.target.files).catch(function(x){log('✗ '+x.message,'bad');}).then(function(){e.target.value='';});};
+  $('#btnClear').onclick=function(){items=[];render();};
+  $('#btnCheck').onclick=guard(check);
+  $('#btnUpload').onclick=guard(upload);
+  ['dragenter','dragover'].forEach(function(ev){$('#drop').addEventListener(ev,function(e){e.preventDefault();$('#drop').classList.add('over');});});
+  ['dragleave','drop'].forEach(function(ev){$('#drop').addEventListener(ev,function(){$('#drop').classList.remove('over');});});
+  $('#drop').addEventListener('drop',function(e){onDrop(e).catch(function(x){log('✗ '+x.message,'bad');});});
+  window.addEventListener('dragover',function(e){e.preventDefault();});window.addEventListener('drop',function(e){e.preventDefault();});
+  window.GitUp={addItem:addItem,render:render,upload:upload,gitSha:gitSha,items:function(){return items;}};
+  if($('#token').value&&$('#repo').value) setStatus($('#connStatus'),'Saved connection found — press Connect to check it, or just upload.');
+})();
+</script>
+</body>
+</html>
