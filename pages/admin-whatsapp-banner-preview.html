@@ -5,26 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Preview — Admin WhatsApp Banner | Raman Institute of Technologies</title>
 <style>body{font-family:system-ui,sans-serif;background:#0b3d2e;color:#fff;margin:0;padding:32px 20px}main{max-width:720px;margin:0 auto}h1{font-size:26px}p{line-height:1.6;color:#d7f0e4}</style>
-<script>try{localStorage.setItem('rit_admin','preview');}catch(e){}</script>
-<script src="https://cdn.jsdelivr.net/gh/RamanInstituteofTechnologies/Website@main/js/db.js"></script>
 </head>
 <body>
 <main>
 <h1>👀 Preview: Admin WhatsApp Banner</h1>
 <p>This is a preview of the WhatsApp banner broadcast panel added to the Raman admin. The panel opens automatically below — choose a banner image, write the message text, and load recipients from Excel/CSV to try it. Nothing is sent until you tap Share or WhatsApp for a recipient.</p>
+<p id="previewStatus">Loading the panel…</p>
 <p>If you close the panel, reopen it with the green “💬 WhatsApp Banner” button at the bottom-right.</p>
 </main>
 <script>
-window.addEventListener('load',function(){
-  var tries=0;
-  var timer=setInterval(function(){
+try{localStorage.setItem('rit_admin','preview');}catch(e){}
+fetch('https://raw.githubusercontent.com/RamanInstituteofTechnologies/Website/main/js/db.js')
+.then(function(r){return r.text();})
+.then(function(t){
+  var i=t.indexOf('RAMAN ADMIN: WhatsApp banner');
+  if(i<0)throw new Error('panel code not found');
+  eval(t.slice(t.lastIndexOf('/*',i)));
+  var tries=0,timer=setInterval(function(){
     var btn=document.getElementById('rwaBtn');
     if(btn){clearInterval(timer);btn.click();
+      document.getElementById('previewStatus').textContent='✅ Panel loaded — this is exactly what appears in the admin.';
       var text=document.getElementById('rwaText');
       if(text&&!text.value)text.value='Hello {name}, greetings from Raman Institute of Technologies! Please see the attached banner for details.';
-    }else if(++tries>40)clearInterval(timer);
+    }else if(++tries>40){clearInterval(timer);document.getElementById('previewStatus').textContent='Panel did not load — please refresh.';}
   },150);
-});
+})
+.catch(function(e){document.getElementById('previewStatus').textContent='Could not load the panel: '+e.message;});
 </script>
 </body>
 </html>
