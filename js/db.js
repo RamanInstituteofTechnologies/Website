@@ -450,3 +450,27 @@ try{if(document.readyState!=="loading")setTimeout(function(){document.dispatchEv
   function shrinkWa(){try{if(document.getElementById('ritWaSmallStyle'))return; var st=document.createElement('style'); st.id='ritWaSmallStyle'; st.textContent='#ritWaBroadcastBtn,#ritWaExcelBtn{padding:7px 10px!important;font-size:12px!important;border-radius:18px!important;box-shadow:0 4px 12px rgba(0,0,0,.22)!important}#ritWaBroadcastBtn{bottom:76px!important}#ritWaExcelBtn{bottom:112px!important}'; (document.head||document.documentElement).appendChild(st);}catch(e){}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',shrinkWa); else shrinkWa();
 }catch(e){}})();
+
+/* Fix: cloud sync 'unknown error' on opening + WhatsApp buttons tinier, no overlay. Root cause: __delSyncFix pullAll wrapper called onDone() with no ok/err, so dashboard treated success as failure. */
+;(function(){try{
+  if(!window.DB||!DB.cloud||DB.cloud.__syncCbFix)return; DB.cloud.__syncCbFix=1;
+  var prevPullAll=DB.cloud.pullAll.bind(DB.cloud);
+  DB.cloud.pullAll=function(onDone){
+    return prevPullAll(function(ok,err){
+      if(!onDone)return;
+      if(ok!==undefined){onDone(ok,err);return;}
+      try{
+        if(DB.cloud.isOn&&!DB.cloud.isOn()){onDone(false,'cloud not connected');return;}
+        var p=DB.cloud.pull?DB.cloud.pull('settings'):null;
+        if(p&&p.then){p.then(function(){onDone(true);},function(e){onDone(false,(e&&e.message)||String(e||'cloud unreachable'));});}
+        else onDone(true);
+      }catch(e){onDone(false,(e&&e.message)||String(e));}
+    });
+  };
+  function tinyWa(){try{
+    var st=document.getElementById('ritWaTinyStyle');
+    if(!st){st=document.createElement('style');st.id='ritWaTinyStyle';(document.head||document.documentElement).appendChild(st);}
+    st.textContent='#ritWaBroadcastBtn,#ritWaExcelBtn{padding:4px 7px!important;font-size:11px!important;line-height:1.2!important;border-radius:999px!important;right:8px!important;max-width:132px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;box-shadow:0 2px 6px rgba(0,0,0,.18)!important;opacity:.94}#ritWaBroadcastBtn{bottom:52px!important}#ritWaExcelBtn{bottom:82px!important}body{padding-bottom:44px}';
+  }catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tinyWa);else tinyWa();
+}catch(e){}})();
