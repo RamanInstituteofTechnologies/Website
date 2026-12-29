@@ -1,2 +1,15 @@
 [build]
   publish = "."
+# Cache-bust sync/email scripts so browsers always get fresh code
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
+[[headers]]
+  for = "/pages/*"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
