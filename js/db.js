@@ -474,3 +474,125 @@ try{if(document.readyState!=="loading")setTimeout(function(){document.dispatchEv
   }catch(e){}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tinyWa);else tinyWa();
 }catch(e){}})();
+
+/* ===== RAMAN ADMIN: WhatsApp banner image + text + Excel GUI ===== */
+(function(){
+'use strict';
+function isAdmin(){try{return /admin/i.test(location.pathname)||!!localStorage.getItem('rit_admin_session')||!!localStorage.getItem('rit_admin');}catch(e){return /admin/i.test(location.pathname);}}
+if(!isAdmin())return;
+var recipients=[],bannerFile=null,bannerURL='';
+try{recipients=JSON.parse(localStorage.getItem('ritWaRecipients')||'[]');}catch(e){recipients=[];}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function phone(p){var d=String(p||'').replace(/\D/g,'');if(d.length===10)d='91'+d;if(d.length===11&&d[0]==='0')d='91'+d.slice(1);return d.length>=11&&d.length<=15?d:'';}
+function save(){try{localStorage.setItem('ritWaRecipients',JSON.stringify(recipients));if($('rwaText'))localStorage.setItem('ritWaCaption',$('rwaText').value);}catch(e){}}
+function msgFor(r){return $('rwaText').value.replace(/\{name\}/gi,r.name||'').trim();}
+function addRows(rows){var added=0,seen={};recipients.forEach(function(r){seen[r.phone]=1;});rows.forEach(function(row){if(!row)return;var cells=(Array.isArray(row)?row:[row]).map(function(c){return String(c==null?'':c).trim();});var ph='',name='';cells.forEach(function(c){var p=phone(c);if(p&&/^[+()\d\s.-]+$/.test(c)&&!ph)ph=p;else if(c&&!/^(name|phone|mobile|whatsapp|number|contact)$/i.test(c)&&!name)name=c;});if(ph&&!seen[ph]){seen[ph]=1;recipients.push({name:name,phone:ph,sent:false,sel:true});added++;}});save();render();return added;}
+function status(t){var el=$('rwaStatus');if(el)el.textContent=t;}
+function render(){
+ var list=$('rwaList');if(!list)return;
+ var sel=recipients.filter(function(r){return r.sel;}).length,sent=recipients.filter(function(r){return r.sent;}).length;
+ $('rwaCount').textContent=recipients.length+' recipients · '+sel+' selected · '+sent+' sent';
+ if(!recipients.length){list.innerHTML='<p style="color:#666">No recipients yet. Upload an Excel/CSV file or paste numbers below.</p>';return;}
+ list.innerHTML=recipients.map(function(r,i){
+  return '<div style="display:flex;gap:8px;align-items:center;padding:8px;border:1px solid #ddd;border-radius:10px;margin:6px 0;'+(r.sent?'opacity:.55':'')+'">'
+  +'<input type="checkbox" data-rwa-sel="'+i+'" '+(r.sel?'checked':'')+'>'
+  +'<div style="flex:1;min-width:0"><b>'+esc(r.name||'—')+'</b><br><small>+'+esc(r.phone)+(r.sent?' · ✅ sent':'')+'</small></div>'
+  +'<button type="button" data-rwa-share="'+i+'" style="background:#128C7E;color:#fff;border:0;border-radius:8px;padding:8px">🖼️ Share</button>'
+  +'<button type="button" data-rwa-wa="'+i+'" style="background:#25D366;color:#fff;border:0;border-radius:8px;padding:8px">WhatsApp</button>'
+  +'<button type="button" data-rwa-del="'+i+'" title="Remove" style="border:0;background:none">🗑️</button></div>';
+ }).join('');
+ list.querySelectorAll('[data-rwa-sel]').forEach(function(c){c.onchange=function(){recipients[+c.dataset.rwaSel].sel=c.checked;save();render();};});
+ list.querySelectorAll('[data-rwa-share]').forEach(function(b){b.onclick=function(){sendTo(+b.dataset.rwaShare,true);};});
+ list.querySelectorAll('[data-rwa-wa]').forEach(function(b){b.onclick=function(){sendTo(+b.dataset.rwaWa,false);};});
+ list.querySelectorAll('[data-rwa-del]').forEach(function(b){b.onclick=function(){recipients.splice(+b.dataset.rwaDel,1);save();render();};});
+}
+function openWa(r){window.open('https://wa.me/'+r.phone+'?text='+encodeURIComponent(msgFor(r)),'_blank');}
+function copyBanner(){
+ if(!bannerFile){status('Choose a banner image first.');return Promise.resolve(false);}
+ if(!navigator.clipboard||!window.ClipboardItem){status('Copy is not supported here — use Share, or download the banner and attach it in WhatsApp.');return Promise.resolve(false);}
+ return createImageBitmap(bannerFile).then(function(bmp){
+  var cv=document.createElement('canvas');cv.width=bmp.width;cv.height=bmp.height;cv.getContext('2d').drawImage(bmp,0,0);
+  return new Promise(function(res){cv.toBlob(res,'image/png');});
+ }).then(function(blob){
+  return navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){status('✅ Banner copied — paste it (Ctrl+V / long-press → Paste) in the WhatsApp chat.');return true;});
+ }).catch(function(){status('Could not copy the banner — use Share or download it and attach it in WhatsApp.');return false;});
+}
+function sendTo(i,share){
+ var r=recipients[i];if(!r)return;save();
+ if(!msgFor(r)&&!bannerFile){status('Add a banner image and/or message text first.');return;}
+ function done(){r.sent=true;save();render();}
+ if(share&&bannerFile&&navigator.canShare&&navigator.canShare({files:[bannerFile]})){
+  navigator.share({files:[bannerFile],text:msgFor(r),title:'Raman Institute'}).then(done).catch(function(e){if(e&&e.name!=='AbortError')status('Share failed: '+e.message);});
+  status('In the share sheet choose WhatsApp, then pick '+ (r.name||('+'+r.phone)) +'.');return;
+ }
+ if(share&&bannerFile){copyBanner().then(function(){openWa(r);done();});return;}
+ if(share&&!bannerFile)status('No banner chosen — opening WhatsApp with text only.');
+ openWa(r);done();
+}
+function parseText(t){return t.split(/\r?\n/).map(function(l){return l.split(/[,;\t]/);});}
+function loadSheetJS(){return new Promise(function(res,rej){if(window.XLSX)return res();var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+function handleExcel(file){
+ if(!file)return;status('Reading '+file.name+' …');
+ var done=function(rows){var n=addRows(rows);status('✅ Added '+n+' new recipient(s) from '+file.name+'. Total: '+recipients.length+'.');};
+ if(/\.(csv|txt)$/i.test(file.name)){file.text().then(function(t){done(parseText(t));}).catch(function(){status('Could not read that file.');});return;}
+ loadSheetJS().then(function(){return file.arrayBuffer();}).then(function(buf){
+  var wb=XLSX.read(buf,{type:'array'}),rows=[];
+  wb.SheetNames.forEach(function(sn){rows=rows.concat(XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:''}));});
+  done(rows);
+ }).catch(function(){status('Could not read that Excel file. Save it as .xlsx or .csv and try again.');});
+}
+function build(){
+ if($('rwaBtn'))return;
+ var btn=document.createElement('button');btn.id='rwaBtn';btn.type='button';btn.textContent='💬 WhatsApp Banner';
+ btn.style.cssText='position:fixed;right:16px;bottom:88px;z-index:9998;background:#128C7E;color:#fff;border:0;border-radius:999px;padding:12px 16px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.3);cursor:pointer';
+ document.body.appendChild(btn);
+ var wrap=document.createElement('div');wrap.id='rwaWrap';
+ wrap.style.cssText='display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);overflow:auto;padding:16px';
+ var inp='width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:10px;margin:4px 0 12px';
+ var green='background:#128C7E;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer';
+ var plain='background:#eee;color:#111;border:0;border-radius:10px;padding:10px 14px;cursor:pointer';
+ wrap.innerHTML='<div style="max-width:720px;margin:0 auto;background:#fff;color:#111;border-radius:16px;padding:20px;font-family:system-ui,sans-serif">'
+ +'<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">💬 WhatsApp Banner Broadcast</h2><button id="rwaClose" type="button" style="'+plain+'">✕ Close</button></div>'
+ +'<p style="color:#555">1) Choose the banner image &nbsp; 2) Write the text &nbsp; 3) Load recipients from Excel &nbsp; 4) Share / WhatsApp each person. <b>Share</b> sends banner + text together (choose WhatsApp in the share sheet). The <b>WhatsApp</b> button opens the chat with the text — copy the banner first and paste it there, as WhatsApp links cannot attach images.</p>'
+ +'<label><b>🖼️ Banner image</b></label><input id="rwaImg" type="file" accept="image/*" style="'+inp+'">'
+ +'<img id="rwaPreview" alt="Banner preview" style="display:none;max-width:100%;border-radius:12px;margin-bottom:10px">'
+ +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><button id="rwaCopy" type="button" style="'+plain+'">📋 Copy banner</button><button id="rwaDl" type="button" style="'+plain+'">⬇️ Download banner</button><button id="rwaImgClear" type="button" style="'+plain+'">Remove image</button></div>'
+ +'<label><b>✍️ Message text</b> <small>(use {name} for the recipient name)</small></label>'
+ +'<textarea id="rwaText" rows="5" placeholder="Hello {name}, …" style="'+inp+'"></textarea>'
+ +'<label><b>📊 Recipients from Excel / CSV</b> <small>(columns: Name, Phone — any sheet)</small></label>'
+ +'<input id="rwaExcel" type="file" accept=".xlsx,.xls,.csv,.txt" style="'+inp+'">'
+ +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><button id="rwaTemplate" type="button" style="'+plain+'">⬇️ Sample Excel/CSV template</button></div>'
+ +'<label><b>Or paste numbers</b> <small>(one per line, e.g. Asha, 9876543210)</small></label>'
+ +'<textarea id="rwaPaste" rows="3" style="'+inp+'"></textarea>'
+ +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><button id="rwaAddPaste" type="button" style="'+plain+'">➕ Add pasted</button>'
+ +'<input id="rwaName" placeholder="Name" style="flex:1;min-width:120px;padding:10px;border:1px solid #ccc;border-radius:10px">'
+ +'<input id="rwaPhone" placeholder="WhatsApp number" inputmode="tel" style="flex:1;min-width:140px;padding:10px;border:1px solid #ccc;border-radius:10px">'
+ +'<button id="rwaAddOne" type="button" style="'+plain+'">➕ Add one</button></div>'
+ +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><b id="rwaCount"></b><span style="flex:1"></span>'
+ +'<button id="rwaAll" type="button" style="'+plain+'">Select all</button><button id="rwaResetSent" type="button" style="'+plain+'">Reset sent</button>'
+ +'<button id="rwaClear" type="button" style="'+plain+'">Clear list</button>'
+ +'<button id="rwaNext" type="button" style="'+green+'">▶️ Send to next selected</button></div>'
+ +'<p id="rwaStatus" role="status" style="color:#128C7E;font-weight:600"></p><div id="rwaList"></div></div>';
+ document.body.appendChild(wrap);
+ try{$('rwaText').value=localStorage.getItem('ritWaCaption')||'';}catch(e){}
+ btn.onclick=function(){wrap.style.display='block';render();};
+ $('rwaClose').onclick=function(){save();wrap.style.display='none';};
+ wrap.addEventListener('click',function(e){if(e.target===wrap){save();wrap.style.display='none';}});
+ $('rwaText').addEventListener('input',save);
+ $('rwaImg').onchange=function(){bannerFile=this.files[0]||null;var img=$('rwaPreview');if(bannerURL)URL.revokeObjectURL(bannerURL);if(bannerFile){bannerURL=URL.createObjectURL(bannerFile);img.src=bannerURL;img.style.display='block';status('🖼️ Banner ready: '+bannerFile.name);}else{img.style.display='none';}};
+ $('rwaImgClear').onclick=function(){bannerFile=null;$('rwaImg').value='';$('rwaPreview').style.display='none';status('Banner removed.');};
+ $('rwaCopy').onclick=copyBanner;
+ $('rwaDl').onclick=function(){if(!bannerFile){status('Choose a banner image first.');return;}var a=document.createElement('a');a.href=bannerURL;a.download=bannerFile.name;a.click();};
+ $('rwaExcel').onchange=function(){handleExcel(this.files[0]);this.value='';};
+ $('rwaTemplate').onclick=function(){var blob=new Blob(['Name,Phone\nAsha,9876543210\nRavi,9123456780\n'],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='whatsapp-recipients-template.csv';a.click();};
+ $('rwaAddPaste').onclick=function(){var n=addRows(parseText($('rwaPaste').value));$('rwaPaste').value='';status('✅ Added '+n+' recipient(s). Total: '+recipients.length+'.');};
+ $('rwaAddOne').onclick=function(){var n=addRows([[$('rwaName').value,$('rwaPhone').value]]);if(n){$('rwaName').value='';$('rwaPhone').value='';status('✅ Recipient added.');}else status('Enter a valid WhatsApp number (not already in the list).');};
+ $('rwaAll').onclick=function(){recipients.forEach(function(r){r.sel=true;});save();render();};
+ $('rwaResetSent').onclick=function(){recipients.forEach(function(r){r.sent=false;});save();render();};
+ $('rwaClear').onclick=function(){if(confirm('Clear all recipients?')){recipients=[];save();render();}};
+ $('rwaNext').onclick=function(){var i=recipients.findIndex(function(r){return r.sel&&!r.sent;});if(i<0){status('No selected unsent recipients left. 🎉');return;}sendTo(i,!!bannerFile);};
+ render();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
