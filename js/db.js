@@ -412,3 +412,41 @@
 (function(){try{if(!/admin-dashboard/.test(location.pathname)||window.__waExcel)return;window.__waExcel=true;function rowsToLinks(rows){var msg=prompt("Broadcast message:","Namaste! Admission open at Raman Institute of Technologies, Ankalgi. Courses: Fashion Designing, Computer Basics, Advanced Networking, DevOps & Cloud, Tuition. Call/WhatsApp 7090335000.");if(!msg)return;var seen={},links=[];rows.forEach(function(r){var vals=Object.values(r||{});var ph="";vals.forEach(function(v){var d=String(v||"").replace(/\D/g,"");if(d.length>=10&&d.length<=13)ph=d});if(ph.length===10)ph="91"+ph;if(ph.length<12||seen[ph])return;seen[ph]=1;var name=r.Name||r.name||r.Student||r.Parent||vals[0]||"Parent";links.push(name+": https://wa.me/"+ph+"?text="+encodeURIComponent(msg))});var text=msg+"\n\nRecipients ("+links.length+"):\n"+links.join("\n");if(navigator.clipboard)navigator.clipboard.writeText(text);alert("Excel broadcast ready for "+links.length+" recipient(s). Message + wa.me links copied.\n\n"+text)}async function handle(file){if(!file)return;if(/\.csv$/i.test(file.name)){var t=await file.text();var lines=t.trim().split(/\r?\n/);var head=lines[0].split(",").map(function(s){return s.trim()});var rows=lines.slice(1).map(function(l){var c=l.split(","),o={};head.forEach(function(h,i){o[h]=c[i]});return o});rowsToLinks(rows);return}if(!window.XLSX){await new Promise(function(res,rej){var s=document.createElement("script");s.src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s)})}var buf=await file.arrayBuffer();var wb=XLSX.read(buf,{type:"array"});var ws=wb.Sheets[wb.SheetNames[0]];rowsToLinks(XLSX.utils.sheet_to_json(ws))}document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){var b=document.createElement("button");b.textContent="📊 Excel WhatsApp";b.style.cssText="position:fixed;right:14px;bottom:140px;z-index:9999;background:#128C7E;color:#fff;border:0;border-radius:24px;padding:12px 16px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.3)";var inp=document.createElement("input");inp.type="file";inp.accept=".xlsx,.xls,.csv";inp.style.display="none";inp.onchange=function(){handle(inp.files[0]).catch(function(e){alert("Excel read failed: "+e.message)})};b.onclick=function(){inp.click()};document.body.appendChild(b);document.body.appendChild(inp)},900)});}catch(e){}})();
 /* Ensure admin WhatsApp/Excel buttons appear even if db.js loads after DOMContentLoaded */
 try{if(document.readyState!=="loading")setTimeout(function(){document.dispatchEvent(new Event("DOMContentLoaded"))},100)}catch(e){}
+
+/* Fix: student delete must sync (do not resurrect) + smaller WhatsApp buttons. Keep Roll Series GUI unchanged. */
+;(function(){try{
+  if(!window.DB||DB.__delSyncFix)return; DB.__delSyncFix=1;
+  function sig(s){return [s&&s.id||'',String(s&&s.name||'').toLowerCase().trim(),String(s&&s.phone||'').replace(/\D/g,''),String(s&&s.course||'').toLowerCase().trim()].join('|');}
+  function tombs(){try{var st=DB.get('settings')||{}; if(Array.isArray(st.deletedStudents))return st.deletedStudents;}catch(e){} return [];}
+  function isDead(s,t){return (t||tombs()).some(function(x){return x&&((x.id&&s&&s.id&&x.id===s.id)||(x.sig&&s&&x.sig===sig(s)));});}
+  function clean(list){var t=tombs(); return t.length?list.filter(function(s){return !isDead(s,t);}):list;}
+  var prevSet=DB.set.bind(DB);
+  DB.set=function(k,v){
+    if(k==='students'&&Array.isArray(v)){
+      v=clean(v);
+      if(/admin-dashboard/.test(location.pathname)){
+        var old=DB.get('students'); if(!Array.isArray(old))old=[];
+        var keep={}; v.forEach(function(s){keep[sig(s)]=1; if(s&&s.id)keep['id:'+s.id]=1;});
+        var removed=old.filter(function(s){return s&&!keep[sig(s)]&&!(s.id&&keep['id:'+s.id]);});
+        if(removed.length&&old.length>removed.length){
+          var t=tombs().slice(),changed=false;
+          removed.forEach(function(s){if(!isDead(s,t)){t.push({id:s.id||'',sig:sig(s),ts:Date.now()});changed=true;}});
+          if(changed){try{var st=DB.get('settings')||{}; st.deletedStudents=t.slice(-500); prevSet('settings',st);}catch(e){}}
+          try{if(DB.setLocalOnly)DB.setLocalOnly('students',v);}catch(e){}
+        }
+      }
+    }
+    return prevSet(k,v);
+  };
+  if(DB.cloud&&DB.cloud.pullAll&&!DB.cloud.__delSyncFix){
+    var prevPullAll=DB.cloud.pullAll.bind(DB.cloud); DB.cloud.__delSyncFix=1;
+    DB.cloud.pullAll=function(onDone){
+      return prevPullAll(function(){
+        try{var cur=DB.get('students'); if(Array.isArray(cur)&&tombs().length){var c=clean(cur); if(c.length!==cur.length){if(DB.setLocalOnly)DB.setLocalOnly('students',c); prevSet('students',c);}}}catch(e){}
+        if(onDone)onDone();
+      });
+    };
+  }
+  function shrinkWa(){try{if(document.getElementById('ritWaSmallStyle'))return; var st=document.createElement('style'); st.id='ritWaSmallStyle'; st.textContent='#ritWaBroadcastBtn,#ritWaExcelBtn{padding:7px 10px!important;font-size:12px!important;border-radius:18px!important;box-shadow:0 4px 12px rgba(0,0,0,.22)!important}#ritWaBroadcastBtn{bottom:76px!important}#ritWaExcelBtn{bottom:112px!important}'; (document.head||document.documentElement).appendChild(st);}catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',shrinkWa); else shrinkWa();
+}catch(e){}})();
