@@ -1,0 +1,9 @@
+# Raman Institute of Technologies, Ankalgi
+> Institute in Ankalgi, Belagavi district, Karnataka, India offering Fashion Designing and Tailoring, Computer Basics, Advanced Networking, DevOps and Cloud, programming and school tuition. Admission open.
+
+- Website: https://raman-institute-ankalgi.netlify.app/
+- Contact: 7090335000, 8884711997
+- Email: ramaninstituteoftechnologies@gmail.com
+- Location: Ankalgi, Belagavi, Karnataka, India
+- Courses: Fashion Designing and Tailoring; Computer Basics; Advanced Networking; DevOps and Cloud; Web Development; School Tuition
+- Admission: Call/WhatsApp 7090335000 or submit Contact page enquiry form.
