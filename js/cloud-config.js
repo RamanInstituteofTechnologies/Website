@@ -1,50 +1,50 @@
 // ============================================================
-// CLOUD DATABASE CONFIG (optional)
+//  CLOUD DATABASE CONFIG (optional)
 // ------------------------------------------------------------
-// The website works perfectly fine WITHOUT any of this — data is
-// cached in each visitor's browser. But that means an admin's
-// upload on one device won't show up on another device/visitor.
+//  The website works perfectly fine WITHOUT this — data is just
+//  cached in each visitor's browser. But that also means an
+//  upload on one device won't show up on another.
 //
-// This file is already set up so the SAME zip works on any host:
-//   - On a PHP host (Hostinger, etc.): uses your own MySQL database
-//     via api/data.php, entirely inside your hosting account.
-//   - On a host that can't run PHP (Netlify, GitHub Pages, Vercel,
-//     etc.): automatically detects that on first load and switches
-//     to the Supabase fallback below instead — no file to edit per
-//     host, no re-upload needed when you move hosts.
-//   - Neither set up yet: falls back to each visitor's own browser
-//     storage, same as having nothing configured at all.
+//  This file is already set up so the SAME zip works everywhere:
+//    - On a PHP host (Hostinger, etc.): uses your own MySQL database
+//      via api/data.php, entirely inside your hosting account.
+//    - On a host that can't run PHP (Netlify, GitHub Pages,
+//      etc.): automatically detects that on load and switches
+//      to the Supabase fallback below instead. Same files, any
+//      host, no re-upload needed when you move.
+//    - Neither set up yet: falls back to each visitor's local
+//      storage, same as having nothing configured at all.
 //
-// ── Set up your own MySQL on Hostinger (recommended if Hostinger is
+//  — Set up your own MySQL on Hostinger (recommended, since that's
 //    where this runs) — full walkthrough in
-//    SETUP-GUIDE-HOSTINGER-AND-DATABASE.md ──
-//   1. hPanel -> Databases -> MySQL Databases -> create a database
-//   2. hPanel -> phpMyAdmin -> your database -> SQL tab -> paste &
-//      run the contents of /mysql/schema.sql
-//   3. Open /api/db-config.php and fill in the host/name/user/pass
-//      Hostinger gave you in step 1
-//   4. That's it — apiUrl below already points at the right place.
+//    SETUP-GUIDE-HOSTINGER-AND-DATABASE.md — short version:
+//    1. hPanel -> Databases -> MySQL Databases -> create a database.
+//    2. hPanel -> phpMyAdmin -> your database -> SQL tab -> paste and
+//       run the contents of /mysql/schema.sql from this zip.
+//    3. Open /api/db-config.php and fill in the host/db/user/pass
+//       Hostinger gave you in step 1.
+//    4. That's it — apiUrl below already points at api/data.php.
 //
-// ── Also want it to work on Netlify/GitHub Pages/etc, or don't plan
-//    to use Hostinger's MySQL at all? Set up the free Supabase
-//    fallback too (~5 minutes) ──
-//   1. supabase.com -> free account -> New project
-//   2. SQL Editor -> paste & run the contents of /supabase/schema.sql
-//   3. Storage -> New bucket -> name it exactly "photos" -> Public ON -> Create
-//   4. Project Settings -> API -> copy the Project URL and the anon public key
-//   5. Paste both into the `fallback` block below
+//  — Set up the Supabase fallback (only needed if you ever host
+//    somewhere without PHP) —
+//    1. Create a free project at https://supabase.com
+//    2. In the Supabase dashboard: SQL Editor -> New query -> paste
+//       and run the contents of /supabase/schema.sql from this zip.
+//    3. Storage -> New bucket -> name it exactly "photos" -> make it
+//       Public. Then bucket -> Policies -> allow public INSERT too.
+//    4. Project Settings -> API -> copy the Project URL and the
+//       anon/public key, and paste them into fallback below.
 // ============================================================
-
 window.RIT_CLOUD = {
   provider: 'mysql',
-  apiUrl: '/api/data.php',   // relative to your site's root — correct as-is on Hostinger
+  apiUrl: '/api/data.php',   // relative to the site root
 
   fallback: {
-    url: '',      // e.g. 'https://xxxxxxxxxxxx.supabase.co'
-    anonKey: ''   // e.g. 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'
+    url: 'https://ztqseesxlfexsfoodaqs.supabase.co',       // e.g. 'https://abcd1234.supabase.co'
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp0cXNlZXN4bGZleHNmb29kYXFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1MzQ0MjEsImV4cCI6MjExNDExMDQyMX0.uiOqWy12GffCpyLs1Onu0xdvkerazMBoZWE-qb_i-Es'    // the anon/public key (safe to expose)
   }
 
-  // Prefer Supabase as the ONLY/primary database everywhere (skip
-  // Hostinger's MySQL entirely)? Replace the whole block above with:
-  //   window.RIT_CLOUD = { url: 'https://xxxxxxxxxxxx.supabase.co', anonKey: '...' };
+  // Prefer Supabase everywhere and skip MySQL entirely? On Hostinger,
+  // just delete api/db-config.php's real values (leave placeholders)
+  // and this fallback takes over automatically — no other change.
 };
