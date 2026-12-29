@@ -48,3 +48,6 @@ window.RIT_CLOUD = {
   // just delete api/db-config.php's real values (leave placeholders)
   // and this fallback takes over automatically — no other change.
 };
+/* ROOT FIX incognito 0: on Netlify force Supabase directly; MySQL probe/fallback must not leave a fresh browser on an empty provider. */
+try{if(location.hostname.endsWith('netlify.app')&&typeof CLOUD_CONFIG!=='undefined'){CLOUD_CONFIG.provider='supabase';if(CLOUD_CONFIG.fallback){CLOUD_CONFIG.supabaseUrl=CLOUD_CONFIG.fallback.supabaseUrl;CLOUD_CONFIG.supabaseAnonKey=CLOUD_CONFIG.fallback.supabaseAnonKey}window.CLOUD_CONFIG=CLOUD_CONFIG}}catch(e){}
+try{if(location.hostname.endsWith('netlify.app')&&window.RIT_CLOUD){window.RIT_CLOUD.provider='supabase';if(window.RIT_CLOUD.fallback){window.RIT_CLOUD.url=window.RIT_CLOUD.fallback.url;window.RIT_CLOUD.anonKey=window.RIT_CLOUD.fallback.anonKey}}}catch(e){}
