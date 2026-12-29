@@ -2205,3 +2205,48 @@ function unlockExamNow(roll, courseId){
 </script>
 </body>
 </html>
+<!-- Fix: dashboard navigation clicks (all panels) + students mobile cards (no vertical text) -->
+<style id="ritDashNavMobileFix">
+.sb,.sb .ni,.hamb{pointer-events:auto!important}
+.sb{z-index:1000!important}
+.sb .ni{cursor:pointer!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:900px){
+  .main{margin-left:0!important;width:100%!important;max-width:100vw!important;padding:14px!important;box-sizing:border-box!important}
+  .panel,.card{max-width:100%!important;box-sizing:border-box!important;overflow-x:hidden!important}
+  #panel-students table,#panel-students thead,#panel-students tbody,#panel-students tr,#panel-students td{display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+  #panel-students thead{display:none!important}
+  #panel-students tr{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px;margin:0 0 12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  #panel-students td{border:0!important;padding:5px 0!important;white-space:normal!important;word-break:normal!important;overflow-wrap:anywhere;writing-mode:horizontal-tb!important;text-orientation:mixed!important;min-width:0!important;text-align:left!important}
+  #panel-students td *{writing-mode:horizontal-tb!important;max-width:100%!important}
+  #panel-students .btn,#panel-students button{display:inline-flex!important;align-items:center;justify-content:center;min-height:38px;margin:4px 6px 4px 0;white-space:normal!important}
+  #panel-students input,#panel-students select{width:100%!important;max-width:100%!important;box-sizing:border-box!important;font-size:16px!important}
+}
+</style>
+<script>
+(function(){
+  function showPanel(id,el){
+    var target=document.getElementById('panel-'+id)||document.getElementById(id);
+    if(!target)return false;
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');p.style.display='none';});
+    target.classList.add('active');target.style.display='block';
+    document.querySelectorAll('.ni').forEach(function(n){n.classList.remove('active');});
+    if(el)el.classList.add('active');
+    var sb=document.getElementById('sb'); if(sb&&window.innerWidth<=900)sb.classList.remove('open');
+    try{history.replaceState(null,'','#'+id);}catch(e){}
+    window.scrollTo(0,0);
+    return true;
+  }
+  window.show=showPanel;
+  document.addEventListener('click',function(e){
+    var ni=e.target.closest?e.target.closest('.ni'):null;
+    if(!ni)return;
+    var oc=ni.getAttribute('onclick')||'';
+    var m=oc.match(/show\(\s*'([^']+)'/)||oc.match(/show\(\s*"([^"]+)"/);
+    if(m&&showPanel(m[1],ni)){e.preventDefault();e.stopPropagation();}
+  },true);
+  document.addEventListener('DOMContentLoaded',function(){
+    var h=(location.hash||'').replace('#','');
+    if(h&&document.getElementById('panel-'+h))showPanel(h,null);
+  });
+})();
+</script>
