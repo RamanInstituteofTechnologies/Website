@@ -69,3 +69,5 @@
 
   global.RITEmail = { isConfigured, sendOne, sendBatch };
 })(window);
+/* EMAIL FIX 2026-12-29: if EmailJS is not configured, send admin/enquiry mail via FormSubmit to the Raman mailbox. First use sends an activation email to that mailbox which must be confirmed once. */
+(function(){try{if(!window.RITEmail||RITEmail.__fallback||typeof RITEmail.sendOne!=="function")return;RITEmail.__fallback=true;var orig=RITEmail.sendOne.bind(RITEmail);RITEmail.sendOne=async function(toEmail,toName,subject,message){var ok=false;try{ok=await orig(toEmail,toName,subject,message)}catch(e){}if(ok)return true;var dest=(toEmail||"ramaninstituteoftechnologies@gmail.com").trim();try{var res=await fetch("https://formsubmit.co/ajax/"+encodeURIComponent(dest),{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({name:toName||"Raman Institute Website",email:dest,_subject:subject||"New enquiry — Raman Institute",message:message||"",_template:"table"})});return res.ok}catch(e){return false}};}catch(e){}})();
