@@ -1566,3 +1566,6 @@ h1,h2,h3,p,a,li,td,th{overflow-wrap:anywhere;}
 /* Homepage title: restore original colour and font size only */
 .welcome-banner .wb-title{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;font-size:clamp(30px,4.6vw,56px)!important}
 @media(max-width:768px){.welcome-banner .wb-title{font-size:clamp(28px,7vw,40px)!important}}
+/* Homepage title: exactly centred horizontally */
+@media(min-width:769px){.welcome-banner .wb-title{left:0}}
+@media(min-width:1050px){.welcome-banner .wb-title{left:max(-60px,calc(350px - 33.35vw))}}
