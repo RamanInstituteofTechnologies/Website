@@ -734,3 +734,129 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot); else boot();
   setInterval(function(){forceGalleryVisible(); waIconFix();},700);
 }catch(e){try{console.warn('[galfix] disabled',e);}catch(_){}}})();
+
+/* GALADMINFIX 2026-12-30 (_galAdminFix): Admin Gallery Photos list empty.
+   Root cause: admin-dashboard trailing nav script replaces window.show with a
+   panel-only toggle (capture click + stopPropagation), so the original
+   show('gallery') -> renderGallery() never runs, and the ADMINFIX2 panel-init
+   handles students/questionpapers/examquestions/results but not gallery.
+   _galFix loadSync only rendered when local data changed during load, so after
+   logout/login/reload with photos already local, #galleryGrid stayed empty
+   with no delete buttons. Fix: render admin gallery on load, tab open,
+   hashchange and after cloud pull/pullAll; if local gallery is empty, pull
+   cloud gallery (merge, no data change) then render; force grid/cards visible;
+   fallback render with working delete buttons if renderGallery leaves the
+   grid empty/mismatched. Append-only, idempotent. */
+;(function(){try{
+  if(!window.DB||DB._galAdminFix)return; DB._galAdminFix=1;
+  if(!/admin-dashboard/.test(location.pathname))return;
+  function cfg(){var c=window.RIT_CLOUD||{},f=c.fallback||{}; return {url:c.url||f.url,key:c.anonKey||f.anonKey};}
+  function sig(x){if(!x)return ''; if(x.id)return 'id:'+x.id; var p=String(x.photo||''); return 'p:'+p.length+':'+p.slice(0,80)+':'+p.slice(-40)+'|'+String(x.title||'')+'|'+String(x.cat||'');}
+  function merge(base,extra){var out=[],pos={}; (Array.isArray(base)?base:[]).concat(Array.isArray(extra)?extra:[]).forEach(function(x){if(!x)return; var s=sig(x); if(s&&pos[s]!==undefined){out[pos[s]]=x;return;} if(s)pos[s]=out.length; out.push(x);}); return out;}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function data(){var a=DB.get('gallery'); return Array.isArray(a)?a:[];}
+  function grid(){return document.getElementById('galleryGrid');}
+  function panelActive(){var p=document.getElementById('panel-gallery'); return !!(p&&p.classList.contains('active'));}
+  function renderedCount(el){return el?el.querySelectorAll('button').length:-1;}
+  var lastDataSig=null,lastFetch=0,fetching=false;
+  function forceVisible(el){
+    try{
+      var p=document.getElementById('panel-gallery');
+      if(p&&p.classList.contains('active')){p.style.display='block';p.style.visibility='visible';p.style.opacity='1';}
+      if(el){el.style.display='grid';el.style.visibility='visible';el.style.opacity='1';
+        Array.prototype.forEach.call(el.children,function(c){c.style.visibility='visible';c.style.opacity='1';c.style.transform='none';});}
+    }catch(e){}
+  }
+  function fallbackRender(el,arr){
+    el.innerHTML=arr.map(function(g){
+      return '<div style="background:rgba(var(--navy-rgb),0.04);border:1px solid rgba(var(--navy-rgb),0.08);border-radius:12px;overflow:hidden;position:relative;visibility:visible;opacity:1;">'
+        +(g.photo?'<img src="'+esc(g.photo)+'" alt="'+esc(g.title)+'" style="width:100%;height:130px;object-fit:cover;display:block;"/>'
+                 :'<div style="width:100%;height:130px;background:linear-gradient(135deg,var(--navy),var(--gray-700));display:flex;align-items:center;justify-content:center;font-size:40px;">🖼️</div>')
+        +'<div style="padding:10px 12px;"><div style="color:var(--navy);font-size:13px;font-weight:600;margin-bottom:2px;">'+esc(g.title)+'</div>'
+        +(g.caption?'<div style="font-size:11px;color:rgba(var(--navy-rgb),0.70);">'+esc(g.caption)+'</div>':'')
+        +'<div style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;">'
+        +'<span style="font-size:10px;background:rgba(var(--navy-rgb),0.2);color:var(--white);padding:2px 8px;border-radius:100px;">'+esc(g.cat)+'</span>'
+        +'<button class="btn-d" data-galadmin-del="'+esc(g.id)+'" style="padding:3px 8px;font-size:11px;">🗑️</button>'
+        +'</div></div></div>';
+    }).join('');
+    el.querySelectorAll('[data-galadmin-del]').forEach(function(b){
+      b.onclick=function(){
+        if(!confirm('Remove photo?'))return;
+        var id=b.getAttribute('data-galadmin-del');
+        DB.set('gallery',data().filter(function(g){return String(g&&g.id)!==String(id);}));
+        lastDataSig=null; render(true);
+        try{if(typeof window.toast==='function')window.toast('🗑️ Removed');}catch(e){}
+      };
+    });
+  }
+  function render(force){
+    var el=grid(); if(!el)return false;
+    var arr=data();
+    forceVisible(el);
+    if(!arr.length){
+      if(force&&typeof window.renderGallery==='function'){try{window.renderGallery();}catch(e){}}
+      forceVisible(el); return false;
+    }
+    if(!force&&renderedCount(el)===arr.length)return true;
+    if(typeof window.renderGallery==='function'){try{window.renderGallery();}catch(e){}}
+    if(renderedCount(el)!==arr.length)fallbackRender(el,arr);
+    forceVisible(el);
+    return renderedCount(el)===arr.length;
+  }
+  async function fetchCloudIfEmpty(){
+    if(fetching||data().length)return;
+    if(Date.now()-lastFetch<4000)return;
+    lastFetch=Date.now(); fetching=true;
+    try{
+      var c=cfg(); if(!c.url||!c.key)return;
+      var r=await fetch(c.url.replace(/\/$/,'')+'/rest/v1/rit_data?select=value&key=eq.gallery',{headers:{apikey:c.key,Authorization:'Bearer '+c.key}});
+      if(!r.ok)return;
+      var rows=await r.json();
+      var cloud=(rows&&rows.length&&Array.isArray(rows[0].value))?rows[0].value:[];
+      if(cloud.length){
+        var merged=merge(cloud,data());
+        try{DB.setLocalOnly('gallery',merged);}catch(e){}
+        lastDataSig=null;
+      }
+    }catch(e){}finally{fetching=false; render(true);}
+  }
+  function check(){
+    var arr=data(),s=arr.map(sig).join(',');
+    if(s!==lastDataSig){lastDataSig=s; render(true);}
+    else if(panelActive()&&arr.length&&renderedCount(grid())!==arr.length)render(true);
+    if(panelActive()&&!arr.length)fetchCloudIfEmpty();
+  }
+  function kick(){check(); setTimeout(check,400); setTimeout(check,1500);}
+  if(DB.cloud&&typeof DB.cloud.pullAll==='function'&&!DB.cloud.__galAdminPullAll){
+    DB.cloud.__galAdminPullAll=1;
+    var prevPullAll=DB.cloud.pullAll.bind(DB.cloud);
+    DB.cloud.pullAll=function(onDone){
+      var wrapped=function(ok,err){try{lastDataSig=null; kick();}catch(e){} if(onDone)onDone(ok,err);};
+      var p;
+      try{p=prevPullAll(wrapped);}catch(e){kick(); throw e;}
+      if(p&&p.then)p.then(function(){lastDataSig=null; kick();},function(){kick();});
+      return p;
+    };
+  }
+  if(DB.cloud&&typeof DB.cloud.pull==='function'&&!DB.cloud.__galAdminPull){
+    DB.cloud.__galAdminPull=1;
+    var prevPull=DB.cloud.pull.bind(DB.cloud);
+    DB.cloud.pull=function(key){
+      var p=prevPull.apply(null,arguments);
+      if(key==='gallery'&&p&&p.then)p.then(function(){lastDataSig=null; kick();},function(){});
+      return p;
+    };
+  }
+  document.addEventListener('click',function(e){
+    var ni=e.target&&e.target.closest?e.target.closest('.ni,[onclick]'):null;
+    var oc=ni?(ni.getAttribute('onclick')||''):'';
+    if(/show\(\s*['"]gallery['"]/.test(oc)||(ni&&/gallery/i.test(ni.textContent||'')&&ni.classList&&ni.classList.contains('ni'))){
+      setTimeout(kick,60); setTimeout(kick,700);
+    }
+  },true);
+  window.addEventListener('hashchange',function(){if(/gallery/.test(location.hash))kick();});
+  window.addEventListener('focus',check);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',kick); else kick();
+  setTimeout(kick,800); setTimeout(kick,2500);
+  setInterval(check,1500);
+}catch(e){try{console.warn('[galadminfix] disabled',e);}catch(_){}}})();
