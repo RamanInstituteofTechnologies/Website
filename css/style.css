@@ -1555,3 +1555,9 @@ h1,h2,h3,p,a,li,td,th{overflow-wrap:anywhere;}
 .cip-lowes .cip-mark{background:#004990;}
 .cip-samarthanam .cip-mark{background:#E58A62;}
 @media(max-width:700px){.cip-grid,.cip-partners{grid-template-columns:1fr;}}
+
+/* Centre Quote of the Day hero block (desktop + mobile) */
+.hero{justify-content:center;text-align:center}
+.hero-content{width:min(100%,900px);margin-inline:auto;text-align:center}
+.dq-hero{width:min(100%,760px);margin-inline:auto;text-align:center}
+.hero-buttons,.hero-admissions{justify-content:center;text-align:center;margin-inline:auto}
