@@ -596,3 +596,4 @@ function build(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 })();
+;(function(){function fix(){var admin=location.pathname.indexOf('admin-dashboard')>-1;document.querySelectorAll('#rwaBtn,#rwaPanel').forEach(function(e){if(!admin)e.remove()});document.querySelectorAll('button,a').forEach(function(e){var x=(e.textContent||'').trim();if(x.indexOf('WhatsApp Banner')>-1){if(!admin)e.remove();else e.textContent='WhatsApp'}})}setInterval(fix,500);fix()})();
