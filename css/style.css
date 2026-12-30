@@ -1563,3 +1563,6 @@ h1,h2,h3,p,a,li,td,th{overflow-wrap:anywhere;}
 .hero-buttons,.hero-admissions{justify-content:center;text-align:center;margin-inline:auto}
 /* Homepage title: horizontal alignment with Quote box only */
 @media(min-width:769px){.welcome-banner .wb-title{position:relative;left:30px}}
+/* Homepage title: restore original colour and font size only */
+.welcome-banner .wb-title{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;font-size:clamp(30px,4.6vw,56px)!important}
+@media(max-width:768px){.welcome-banner .wb-title{font-size:clamp(28px,7vw,40px)!important}}
