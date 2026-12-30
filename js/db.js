@@ -597,3 +597,140 @@ function build(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 })();
 ;(function(){function fix(){var admin=location.pathname.indexOf('admin-dashboard')>-1;document.querySelectorAll('#rwaBtn,#rwaPanel').forEach(function(e){if(!admin)e.remove()});document.querySelectorAll('button,a').forEach(function(e){var x=(e.textContent||'').trim();if(x.indexOf('WhatsApp Banner')>-1){if(!admin)e.remove();else e.textContent='WhatsApp'}})}setInterval(fix,500);fix()})();
+
+/* GALFIX 2026-12-30 (_galFix): newly added Recent photo missing on other browsers.
+   Root cause: gallery is one cloud blob; a stale local copy could overwrite the
+   cloud blob on push, and a cloud pull could overwrite a just-added local photo
+   before it was pushed. Merge cloud+local (union by id/photo signature) before
+   push and after pull. Explicit deletions (DB.set with items removed) push
+   as-is so deletes still sync. Also: pull+merge on load (one-time reload if the
+   public gallery already rendered without the cloud photos), force gallery
+   reveal cards visible, and restyle admin WhatsApp buttons icon-only. */
+;(function(){try{
+  if(!window.DB||DB._galFix)return; DB._galFix=1;
+  function sig(x){if(!x)return ''; if(x.id)return 'id:'+x.id; var p=String(x.photo||''); return 'p:'+p.length+':'+p.slice(0,80)+':'+p.slice(-40)+'|'+String(x.title||'')+'|'+String(x.cat||'');}
+  function merge(base,extra){var out=[],pos={}; (Array.isArray(base)?base:[]).concat(Array.isArray(extra)?extra:[]).forEach(function(x){if(!x)return; var s=sig(x); if(s&&pos[s]!==undefined){out[pos[s]]=x;return;} if(s)pos[s]=out.length; out.push(x);}); return out;}
+  function sameList(a,b){if(!Array.isArray(a)||!Array.isArray(b)||a.length!==b.length)return false; for(var i=0;i<a.length;i++){if(sig(a[i])!==sig(b[i]))return false;} return true;}
+  function cfg(){var c=window.RIT_CLOUD||{},f=c.fallback||{}; return {url:c.url||f.url,key:c.anonKey||f.anonKey};}
+  async function restGetGallery(){var c=cfg(); if(!c.url||!c.key)return null; try{var r=await fetch(c.url.replace(/\/$/,'')+'/rest/v1/rit_data?select=value&key=eq.gallery',{headers:{apikey:c.key,Authorization:'Bearer '+c.key}}); if(!r.ok)return null; var rows=await r.json(); if(!rows||!rows.length)return []; return Array.isArray(rows[0].value)?rows[0].value:[];}catch(e){return null;}}
+  async function restUpsertGallery(v){var c=cfg(); if(!c.url||!c.key)return false; try{var r=await fetch(c.url.replace(/\/$/,'')+'/rest/v1/rit_data?on_conflict=key',{method:'POST',headers:{apikey:c.key,Authorization:'Bearer '+c.key,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},body:JSON.stringify({key:'gallery',value:v,updated_at:new Date().toISOString()})}); return r.ok;}catch(e){return false;}}
+  var deleteAt=0;
+  var prevSet=DB.set.bind(DB);
+  DB.set=function(k,v){
+    if(k==='gallery'&&Array.isArray(v)){
+      var old=DB.get('gallery');
+      if(Array.isArray(old)&&old.length){
+        var keep={}; v.forEach(function(x){keep[sig(x)]=1;});
+        if(old.some(function(x){return x&&!keep[sig(x)];}))deleteAt=Date.now();
+      }
+    }
+    return prevSet(k,v);
+  };
+  if(DB.cloud&&typeof DB.cloud.push==='function'){
+    var prevPush=DB.cloud.push.bind(DB.cloud), chain=Promise.resolve();
+    DB.cloud.push=function(key,value){
+      if(key!=='gallery')return prevPush.apply(null,arguments);
+      var candidate=(arguments.length>1&&Array.isArray(value))?value:null;
+      chain=chain.then(async function(){
+        if(deleteAt&&Date.now()-deleteAt<20000){deleteAt=0; return prevPush('gallery');}
+        var cloud=await restGetGallery();
+        if(cloud===null){try{console.warn('[galfix] cloud gallery unreadable; push deferred to avoid overwriting cloud photos');}catch(e){} return false;}
+        var local=candidate||DB.get('gallery')||[];
+        var merged=merge(cloud,local);
+        if(!sameList(merged,local)){try{DB.setLocalOnly('gallery',merged);}catch(e){}}
+        if(sameList(merged,cloud))return true;
+        if(await restUpsertGallery(merged))return true;
+        return prevPush('gallery');
+      }).catch(function(e){try{console.warn('[galfix] gallery push failed',e);}catch(_){} return false;});
+      return chain;
+    };
+  }
+  if(DB.cloud&&typeof DB.cloud.pull==='function'){
+    var prevPull=DB.cloud.pull.bind(DB.cloud);
+    DB.cloud.pull=async function(key){
+      if(key!=='gallery')return prevPull.apply(null,arguments);
+      var localBefore=DB.get('gallery');
+      var result=await prevPull('gallery');
+      if(deleteAt&&Date.now()-deleteAt<20000){
+        if(Array.isArray(localBefore)){try{DB.setLocalOnly('gallery',localBefore);}catch(e){}}
+        return localBefore;
+      }
+      var cloud=Array.isArray(result)?result:(DB.get('gallery')||[]);
+      var merged=merge(cloud,Array.isArray(localBefore)?localBefore:[]);
+      if(!sameList(merged,DB.get('gallery'))){try{DB.setLocalOnly('gallery',merged);}catch(e){}}
+      return merged;
+    };
+  }
+  function forceGalleryVisible(){
+    try{
+      if(!document.getElementById('ritGalFixStyle')){
+        var st=document.createElement('style'); st.id='ritGalFixStyle';
+        st.textContent='.gallery-full .gcard.fade-up,.gallery-full .fade-up{opacity:1!important;transform:none!important;visibility:visible!important}';
+        (document.head||document.documentElement).appendChild(st);
+      }
+      document.querySelectorAll('.gallery-full .gcard.fade-up,.gallery-full .fade-up').forEach(function(e){e.classList.add('visible');});
+    }catch(e){}
+  }
+  function waIconFix(){
+    try{
+      var admin=location.pathname.indexOf('admin-dashboard')>-1;
+      if(!admin){
+        document.querySelectorAll('#rwaBtn,#rwaWrap').forEach(function(e){e.remove();});
+        document.querySelectorAll('button,a').forEach(function(e){
+          var t=(e.textContent||'').trim();
+          if(/^(💬\s*)?WhatsApp Banner$|^(📣\s*)?WhatsApp Broadcast$|^(📊\s*)?Excel WhatsApp$/.test(t)&&getComputedStyle(e).position==='fixed')e.remove();
+        });
+        return;
+      }
+      var banner=document.getElementById('rwaBtn'), broadcast=null, excel=null;
+      document.querySelectorAll('button,a').forEach(function(e){
+        if(e===banner||e.closest&&e.closest('#rwaWrap'))return;
+        var t=(e.textContent||'').trim(), tag=e.getAttribute('data-galfix-wa');
+        if(tag==='broadcast'||/WhatsApp Broadcast/.test(t)||e.title==='WhatsApp Broadcast')broadcast=e;
+        else if(tag==='excel'||/Excel WhatsApp/.test(t))excel=e;
+      });
+      var picks=[];
+      if(banner)picks.push({el:banner,icon:'💬',label:'WhatsApp banner broadcast'});
+      if(broadcast)picks.push({el:broadcast,icon:'📣',label:'WhatsApp broadcast'});
+      else if(excel)picks.push({el:excel,icon:'📊',label:'Excel WhatsApp'});
+      if(banner&&broadcast&&excel&&getComputedStyle(excel).position==='fixed')excel.style.display='none';
+      picks.forEach(function(p,i){
+        var e=p.el;
+        e.setAttribute('data-galfix-wa',i===0&&banner?'banner':(p.icon==='📣'?'broadcast':'excel'));
+        if(e.textContent.trim()!==p.icon)e.textContent=p.icon;
+        e.title=p.label; e.setAttribute('aria-label',p.label);
+        e.style.cssText+=';position:fixed!important;right:16px!important;bottom:'+(i===0?96:160)+'px!important;width:52px!important;height:52px!important;min-width:52px!important;max-width:52px!important;padding:0!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:24px!important;line-height:1!important;overflow:hidden!important;white-space:nowrap!important;z-index:9998!important;background:#25D366!important;color:#fff!important;border:0!important;box-shadow:0 4px 14px rgba(0,0,0,.3)!important;cursor:pointer!important;opacity:1!important';
+      });
+    }catch(e){}
+  }
+  var loadSynced=false;
+  async function loadSync(){
+    if(loadSynced)return; loadSynced=true;
+    try{
+      var localBefore=DB.get('gallery');
+      var cloud=await restGetGallery();
+      if(cloud===null)return;
+      var merged=merge(cloud,Array.isArray(localBefore)?localBefore:[]);
+      var changed=!sameList(merged,Array.isArray(localBefore)?localBefore:[]);
+      if(changed){try{DB.setLocalOnly('gallery',merged);}catch(e){}}
+      if(!sameList(merged,cloud)&&DB.cloud&&DB.cloud.push)DB.cloud.push('gallery');
+      forceGalleryVisible();
+      if(changed&&/admin-dashboard/.test(location.pathname)&&typeof window.renderGallery==='function'){try{window.renderGallery();}catch(e){}}
+      if(changed&&/gallery/.test(location.pathname)&&merged.length){
+        var reloadKey='rit_galfix_reload_'+merged.length+'_'+sig(merged[merged.length-1]).slice(0,40);
+        var tryReload=function(){
+          try{
+            if(sessionStorage.getItem(reloadKey))return;
+            var heads=[].slice.call(document.querySelectorAll('h3')).some(function(h){return /Recent Photos/i.test(h.textContent||'');});
+            var cards=document.querySelectorAll('.gallery-full .gcard').length;
+            if(heads||cards<=merged.length){sessionStorage.setItem(reloadKey,'1'); location.reload();}
+          }catch(e){}
+        };
+        setTimeout(tryReload,600); setTimeout(tryReload,2600);
+      }
+    }catch(e){}
+  }
+  function boot(){forceGalleryVisible(); waIconFix(); setTimeout(loadSync,700);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot); else boot();
+  setInterval(function(){forceGalleryVisible(); waIconFix();},700);
+}catch(e){try{console.warn('[galfix] disabled',e);}catch(_){}}})();
