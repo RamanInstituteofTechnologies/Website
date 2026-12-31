@@ -2267,3 +2267,120 @@ function tick(){fixQP();dedupeWA();document.querySelectorAll('p,div,span').forEa
 window.addEventListener('hashchange',tick);document.addEventListener('DOMContentLoaded',tick);setTimeout(tick,400);setInterval(tick,2500)})();</script>
 <script>(function(){function id(i){return document.getElementById(i)}function gen(){var c=id('qpClass'),s=id('qpSubject'),m=id('qpMarks'),d=id('qpDuration'),t=id('qpType'),y=id('qpSyllabus');var topics=(y&&y.value?y.value.split(','):[]).map(function(x){return x.trim()}).filter(Boolean);if(!topics.length)topics=['Fundamentals','Key concepts','Applications'];var h='<h2>Raman Institute of Technologies</h2><p>'+(t?t.value:'')+' | '+(c?c.value:'')+' | '+(s?s.value:'')+'</p><p>Total Marks: '+(m?m.value:'')+' Duration: '+(d?d.value:'')+'</p><hr>';topics.forEach(function(x,i){h+='<p>'+(i+1)+'. Explain '+x+' in detail with examples. (5 marks)</p><p>'+(i+1)+'.b Write short notes on '+x+'. (2 marks)</p>'});h+='<p>All the Best</p>';window.__qp=h;var b=id('qpPreviewBody'),card=id('qpPreviewCard');if(b)b.innerHTML=h;if(card){card.style.display='block';card.scrollIntoView()}}function tick(){document.querySelectorAll('button,a').forEach(function(e){var x=(e.textContent||'').trim();if(x.indexOf('WhatsApp Banner')>-1||x.indexOf('Excel WhatsApp')>-1)e.style.display='none'});var h=location.hash.replace('#','');if(h&&window.showPanel){var p=id('panel-'+h);if(p&&!p.classList.contains('active'))try{showPanel(h)}catch(e){}}}document.addEventListener('click',function(e){var x=(e.target.textContent||'');if(x.indexOf('Generate Question Paper')>-1){e.preventDefault();e.stopPropagation();gen()}if(x.indexOf('Save Syllabus')>-1){try{localStorage.setItem('qpSyllabus',id('qpSyllabus').value)}catch(err){}}if(x.indexOf('Print / Save PDF')>-1&&window.__qp){e.preventDefault();e.stopPropagation();var w=window.open('','_blank');if(w){w.document.write(window.__qp);w.document.close();w.print()}}},true);setInterval(tick,1000);tick()})();</script>
 <script>setInterval(function(){if(window.__qp){var b=document.getElementById('qpPreviewBody'),c=document.getElementById('qpPreviewCard');if(b&&b.innerHTML!==window.__qp)b.innerHTML=window.__qp;if(c)c.style.display='block'}},400);</script>
+<!-- STUFIX 2026-12-31: student selects after cloud sync + mobile table cards.
+Root cause: trailing showPanel() override bypasses original show() panel init,
+so populateResultStudentOptions/populateReportStudentOptions never ran; pullAll
+callback also did not refresh selects. Mobile card CSS covered Students only,
+so Attendance columns squeezed into vertical one-letter text. -->
+<style id="ritStudentSelectMobileFix">
+@media(max-width:900px){
+  .panel .tbl-wrap{overflow-x:visible!important;max-width:100%!important}
+  .panel table.tbl,.panel table.tbl tbody,.panel table.tbl tr,.panel table.tbl td{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+  .panel table.tbl thead{display:none!important}
+  .panel table.tbl tr{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px;margin:0 0 12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .panel table.tbl td{border:0!important;padding:5px 0!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;writing-mode:horizontal-tb!important;text-orientation:mixed!important;text-align:left!important;line-height:1.45!important}
+  .panel table.tbl td[data-label]:not([data-label=""])::before{content:attr(data-label);display:block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:rgba(var(--navy-rgb),.58);margin-bottom:2px}
+  .panel table.tbl td *{writing-mode:horizontal-tb!important;max-width:100%!important}
+  .panel table.tbl .badge{white-space:nowrap!important}
+  .panel table.tbl button{display:inline-flex!important;align-items:center;justify-content:center;min-height:38px;margin:4px 6px 4px 0;white-space:normal!important}
+  .panel input,.panel select,.panel textarea{max-width:100%!important;box-sizing:border-box!important}
+  .panel select{font-size:16px!important}
+}
+</style>
+<script>
+(function(){
+  if(window.__ritStudentSelectFix)return; window.__ritStudentSelectFix=1;
+  function students(){
+    var a=[]; try{a=(window.DB&&DB.arr)?DB.arr('students'):((window.DB&&DB.get('students'))||[])}catch(e){}
+    if(!Array.isArray(a))a=Object.values(a||{});
+    var seen={},out=[];
+    a.forEach(function(s){ if(!s)return;
+      var roll=String(s.roll||s.rollNo||s.rollNumber||s.id||'').trim();
+      var name=String(s.name||s.studentName||'').trim();
+      var sig=roll+'|'+name+'|'+(s.course||s.courseName||''); if(!roll||!name||seen[sig])return; seen[sig]=1;
+      out.push({roll:roll,name:name,course:s.course||s.courseName||''});
+    });
+    return out;
+  }
+  function fill(id,placeholder,list){
+    var sel=document.getElementById(id); if(!sel)return;
+    var cur=sel.value;
+    sel.innerHTML='';
+    var first=document.createElement('option'); first.value=''; first.textContent=placeholder; sel.appendChild(first);
+    list.forEach(function(s){var o=document.createElement('option');o.value=s.roll;o.textContent=s.name+' ('+s.roll+')';sel.appendChild(o)});
+    if(cur&&list.some(function(s){return s.roll===cur}))sel.value=cur;
+  }
+  function labelTables(){
+    document.querySelectorAll('.panel table.tbl').forEach(function(t){
+      var heads=[].map.call(t.querySelectorAll('thead th'),function(th){return (th.textContent||'').trim()});
+      t.querySelectorAll('tbody tr').forEach(function(tr){
+        [].forEach.call(tr.children,function(td,i){ if(td.tagName==='TD')td.setAttribute('data-label',heads[i]||''); });
+      });
+    });
+  }
+  var lastSig='';
+  function refresh(force){
+    var list=students();
+    var sig=list.map(function(s){return s.roll+'|'+s.name}).join(';');
+    var counts=['rStu','repStu','rFilter'].map(function(id){var e=document.getElementById(id);return e?e.options.length:-1}).join(',');
+    if(force||sig!==lastSig||counts!==(list.length+1)+','+(list.length+1)+','+(list.length+1)){
+      fill('rStu','Select student…',list);
+      fill('repStu','Select student…',list);
+      fill('rFilter','All Students',list);
+      lastSig=sig;
+    }
+    labelTables();
+    return list.length;
+  }
+  window.__ritRefreshStudentSelects=refresh;
+  var pulling=false;
+  function pullThenRefresh(){
+    refresh(true);
+    if(pulling||!window.DB||!DB.cloud)return;
+    pulling=true;
+    var done=function(){pulling=false;refresh(true);
+      try{if(document.getElementById('panel-students')&&document.getElementById('panel-students').classList.contains('active')&&window.renderStudents)renderStudents()}catch(e){}
+      labelTables();
+    };
+    try{
+      if(DB.cloud.pull){var p=DB.cloud.pull('students'); if(p&&p.then){p.then(done,done);return}}
+    }catch(e){}
+    pulling=false;
+  }
+  // Refresh after any cloud pull/pullAll completes, whoever started it.
+  function wrapCloud(){
+    if(!window.DB||!DB.cloud)return;
+    ['pull','pullAll'].forEach(function(name){
+      var orig=DB.cloud[name];
+      if(typeof orig!=='function'||orig.__stuFix)return;
+      var wrapped=function(){
+        var args=[].slice.call(arguments);
+        if(name==='pullAll'&&typeof args[0]==='function'){
+          var cb=args[0]; args[0]=function(){try{cb.apply(this,arguments)}finally{setTimeout(function(){refresh(true)},30)}};
+        }
+        var r=orig.apply(this,args);
+        if(r&&r.then)r.then(function(){setTimeout(function(){refresh(true)},30)},function(){setTimeout(function(){refresh(true)},30)});
+        else setTimeout(function(){refresh(true)},800);
+        return r;
+      };
+      wrapped.__stuFix=1; DB.cloud[name]=wrapped;
+    });
+  }
+  wrapCloud();
+  document.addEventListener('DOMContentLoaded',function(){wrapCloud();pullThenRefresh()});
+  window.addEventListener('hashchange',function(){setTimeout(pullThenRefresh,60)});
+  window.addEventListener('focus',function(){refresh(true)});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('[onclick]');
+    if(a&&/(show|showPanel|switchPanel)\('(results|reports|students|attendance)'/.test(a.getAttribute('onclick')||'')){
+      setTimeout(pullThenRefresh,80); setTimeout(function(){refresh(true)},900);
+    } else setTimeout(labelTables,120);
+  },true);
+  ['rStu','repStu','rFilter'].forEach(function(id){
+    document.addEventListener('focusin',function(e){if(e.target&&e.target.id===id)pullThenRefresh()},true);
+  });
+  setTimeout(pullThenRefresh,400);
+  setTimeout(pullThenRefresh,1800);
+  setInterval(function(){wrapCloud();refresh(false)},1500);
+})();
+</script>
